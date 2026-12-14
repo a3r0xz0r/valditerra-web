@@ -129,8 +129,8 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--olivo); color: var(--crema);
   min-height: min(100svh, 920px);
-  display: flex; align-items: stretch;
-  padding: calc(var(--header-h) + 48px) 0 28px;
+  display: flex; align-items: center;
+  padding: calc(var(--header-h) + 48px) 0 72px;
 }
 /* retícula de plano, como papel de arquitecto */
 .hero-grid {
@@ -141,19 +141,19 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 70% 80% at 72% 50%, #000 20%, transparent 75%);
 }
-.hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: 1fr auto; align-items: center; gap: 48px; }
+.hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 300; letter-spacing: -0.02em; }
 .hero h1 em { font-style: normal; font-weight: 700; }
 .lead { margin-top: 28px; max-width: 34em; font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: rgba(247, 242, 232, .92); }
 
-.hero-mark { justify-self: center; width: min(100%, 400px); }
-.hero-mark img { width: 100%; animation: trazo 2.4s var(--ease-out) .2s both; }
+.hero-brand { justify-self: center; display: grid; justify-items: center; width: min(100%, 440px); }
+.hero-mark { width: 80%; animation: trazo 2.4s var(--ease-out) .2s both; }
 @keyframes trazo {
   from { clip-path: inset(100% 0 0 0); filter: blur(6px); opacity: .2; }
   60%  { filter: blur(0); opacity: 1; }
   to   { clip-path: inset(0 0 0 0); filter: blur(0); opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-mark img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; } }
 
 /* Buscador */
 .search { margin-top: 44px; max-width: 640px; }
@@ -302,13 +302,9 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   padding-right: 22px; border-right: var(--line) solid currentColor; line-height: 2.6;
 }
 .endorse img { height: var(--hero-endorse-h); width: auto; }
-/* firma del grupo en la portada: franja propia al pie del hero, como en la tarjeta */
-.hero-endorse {
-  grid-column: 1 / -1; margin-top: 8px; padding-top: 28px; gap: 32px;
-  border-top: var(--line) solid rgba(216, 195, 160, .35);
-  color: var(--crema); --hero-endorse-h: 92px;
-}
-.hero-endorse .endorse-label { font-size: .8125rem; letter-spacing: .22em; padding-right: 32px; line-height: 4.2; }
+/* firma del grupo en la portada: debajo del isotipo, como en el frente de la tarjeta */
+.hero-endorse { margin-top: 44px; gap: 22px; justify-content: center; color: var(--crema); --hero-endorse-h: 68px; }
+.hero-endorse .endorse-label { font-size: .6875rem; letter-spacing: .22em; padding-right: 22px; line-height: 3.8; }
 
 .broker { margin-top: 36px; }
 .broker::before { content: ""; display: block; width: 48px; height: 1px; background: currentColor; margin-bottom: 20px; opacity: .6; }
@@ -337,14 +333,30 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .footer-brand .endorse { color: rgba(247, 242, 232, .75); --hero-endorse-h: 52px; }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 
+/* WhatsApp ---------------------------------------------------------------- */
+.wa-float {
+  position: fixed; right: 24px; bottom: 24px; z-index: 60;
+  display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 18px;
+  background: var(--olivo-hondo); color: var(--crema); text-decoration: none; border-radius: 28px;
+  border: 1px solid rgba(216, 195, 160, .45);
+  box-shadow: 0 10px 28px -10px rgba(20, 22, 16, .6);
+  transition: background-color .35s var(--ease-out), transform .45s var(--ease-out);
+}
+.wa-float:hover { background: var(--olivo-noche); transform: translateY(-2px); }
+.wa-float svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.wa-label { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.wa-float:focus-visible { outline-color: var(--terracota); }
+
 /* Responsive ------------------------------------------------------------- */
 @media (max-width: 1240px) {
   .nav, .header-cta { display: none; }
   .menu-toggle { display: block; }
 }
 @media (max-width: 1020px) {
-  .hero-inner { grid-template-columns: 1fr; grid-template-rows: none; }
-  .hero-mark { order: -1; width: 150px; justify-self: start; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-brand { order: -1; justify-self: start; justify-items: start; width: auto; }
+  .hero-mark { width: 150px; }
+  .hero-endorse { margin-top: 28px; justify-content: flex-start; }
   .listing-grid { grid-template-columns: 1fr 1fr; }
   .listing-lead { grid-template-columns: 1fr; gap: 20px; }
   .services-inner, .appraisal-inner, .about-inner, .footer-inner { grid-template-columns: 1fr; gap: 48px; }
@@ -353,7 +365,6 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .group-inner { grid-template-columns: 1fr; gap: 40px; }
   .group-logo { width: 260px; }
   .group-trace { height: 62%; top: auto; bottom: 4%; transform: none; right: 4%; opacity: .1; }
-  .hero-endorse { margin-top: 16px; --hero-endorse-h: 76px; }
 }
 @media (max-width: 640px) {
   :root { --header-h: 76px; }
@@ -368,10 +379,12 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .service-list li { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
   .form { grid-template-columns: 1fr; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
+  .wa-float { right: 16px; bottom: 16px; width: 56px; padding: 0; justify-content: center; }
+  .wa-label { display: none; }
   .endorse { gap: 16px; }
   .endorse-label { padding-right: 16px; }
-  .hero-endorse { gap: 18px; padding-top: 24px; --hero-endorse-h: 62px; }
-  .hero-endorse .endorse-label { padding-right: 18px; font-size: .6875rem; line-height: 3.4; }
+  .hero-endorse { gap: 16px; --hero-endorse-h: 56px; }
+  .hero-endorse .endorse-label { padding-right: 16px; font-size: .625rem; line-height: 3.2; }
   :root { --hero-endorse-h: 52px; }
   .specs { grid-template-columns: 1fr 1fr; }
   .specs div, .specs div + div { padding: 12px 0 0; margin: 0; border-left: 0; }
