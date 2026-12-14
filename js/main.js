@@ -82,7 +82,17 @@ if (toggle && menu) {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle.click(); });
 }
 
-// Menú "Nosotros" desplegable (clic o teclado; con el mouse se abre solo)
+// "El grupo" desplegable en el menú del celular
+$$('[data-mm-sub]').forEach((btn) => {
+  const links = document.getElementById(btn.getAttribute('aria-controls'));
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    links.hidden = !open;
+  });
+});
+
+// Menú "El grupo" desplegable en escritorio (clic o teclado; con el mouse se abre solo)
 $$('[data-navgroup]').forEach((g) => {
   const btn = $('.nav-parent', g);
   const close = () => btn.setAttribute('aria-expanded', 'false');
