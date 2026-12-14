@@ -195,10 +195,23 @@ if (ficha) {
         <span class="gal-count" data-gal-count>1 / ${fotos}</span></div>
       <div class="gal-thumbs">${Array.from({ length: fotos }, (_, i) =>
         `<button type="button" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}" data-gal="${i}">${planoSvg(p, 'plan plan-sm')}</button>`).join('')}</div>`);
-    $$('[data-gal]').forEach((b) => b.addEventListener('click', () => {
-      $$('[data-gal]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      $('[data-gal-count]').textContent = `${Number(b.dataset.gal) + 1} / ${fotos}`;
-    }));
+    let actual = 0;
+    const verFoto = (i) => {
+      actual = (i + fotos) % fotos;
+      $$('[data-gal]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.gal) === actual)));
+      $('[data-gal-count]').textContent = `${actual + 1} / ${fotos}`;
+    };
+    $$('[data-gal]').forEach((b) => b.addEventListener('click', () => verFoto(Number(b.dataset.gal))));
+    // En el celular se pasan las fotos deslizando el dedo
+    const galMain = $('.gal-main');
+    let x0 = null;
+    galMain.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    galMain.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) verFoto(actual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
 
     set('[data-precio]', `${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}`);
     set('[data-expensas]', p.expensas ? `+ $ ${num(p.expensas)} de expensas` : 'Sin expensas');
@@ -208,6 +221,17 @@ if (ficha) {
       p.antiguedad ? `<span class="badge">${esc(p.antiguedad)}</span>` : '',
     ].join(''));
     $('[data-wa]').href = waPropiedad(p);
+
+    // Barra fija con precio y WhatsApp (celular), visible al pasar la tarjeta de precio
+    const bar = $('[data-ficha-bar]');
+    set('[data-bar-precio]', `${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}`);
+    $('[data-bar-wa]').href = waPropiedad(p);
+    new IntersectionObserver(([en]) => {
+      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
+      bar.classList.toggle('is-on', on);
+      bar.setAttribute('aria-hidden', String(!on));
+      $('[data-bar-wa]').tabIndex = on ? 0 : -1;
+    }).observe($('.aside-card'));
     $('[data-wa-visita]').href = waLink(`Hola, quiero coordinar una visita a la propiedad ${p.codigo} (${p.titulo}).`);
     set('[data-corredor]', `Corredora responsable: ${esc(CFG.corredor)} · Mat. ${esc(CFG.matricula)}`);
 
