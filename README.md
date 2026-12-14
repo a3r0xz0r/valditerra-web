@@ -23,5 +23,9 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 - **Nexa**: es una fuente con licencia. Copiar `Nexa-Light.woff2`, `Nexa-Regular.woff2` y `Nexa-Bold.woff2` en `fonts/` y se usan solas. Hasta entonces se ve Montserrat.
 - **Logo en vector** (SVG o AI): los PNG actuales salen de la imagen y pierden nitidez en tamaños grandes.
 - Fotos reales y listado de propiedades (las actuales son de ejemplo).
-- Datos de contacto, horarios, matrícula y texto de "Nosotros" (marcados con `[completar]`).
+- Datos de contacto, horarios y texto de "Nosotros" y "El grupo" (marcados con `[completar]`).
 - Conectar el formulario de tasación a un envío real (email, CRM o WhatsApp).
+
+## Marca del grupo
+
+Valditerra es una marca del grupo Ingeniería Administrativa. Su logo está en `assets/ia/`, sacado del PDF original (`Isologotipo.pdf`) sin modificar la forma, solo el color: versión verde institucional `#525e4f` y versión crema para fondos verdes.
