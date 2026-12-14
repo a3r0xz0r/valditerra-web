@@ -30,6 +30,8 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 
 Valditerra es una marca del grupo Ingeniería Administrativa. Su logo está en `assets/ia/`, sacado del PDF original (`Isologotipo.pdf`) sin modificar la forma, solo el color: versión verde institucional `#525e4f` y versión crema para fondos verdes.
 
+`assets/ia/ia-trazo-verde.png` es la marca de agua de la hoja membretada del grupo: las líneas de las casas del isotipo de IA, completas y sin el escudo, sacadas del mismo vector.
+
 ## Paleta
 
 Contraste medido con la fórmula WCAG (mínimo 4,5:1 para texto normal, 3:1 para títulos grandes).

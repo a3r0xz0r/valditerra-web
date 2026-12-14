@@ -105,7 +105,13 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .header-inner { display: flex; align-items: center; gap: 40px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .brand img { width: 26px; }
-.brand-name { font-size: 1.05rem; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; }
+.brand-text { display: grid; justify-items: center; line-height: 1; }
+.brand-name { font-size: 1.05rem; font-weight: 400; letter-spacing: .26em; margin-right: -.26em; text-transform: uppercase; }
+.brand-tag {
+  display: flex; align-items: center; gap: .7em; margin-top: 7px;
+  font-size: .5625rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; opacity: .9;
+}
+.brand-tag::before, .brand-tag::after { content: ""; width: 14px; height: 1px; background: currentColor; }
 .nav { display: flex; gap: 32px; margin-left: auto; }
 .nav a { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
 .nav a:hover { background-size: 100% 1px; }
@@ -306,7 +312,8 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 
 .group { position: relative; overflow: hidden; isolation: isolate; background: var(--crema); }
 /* trazo gigante del isotipo, como en el dorso de la tarjeta */
-.group-trace { position: absolute; z-index: -1; right: -6%; top: 50%; height: min(67.7vw, 807px); width: auto; max-width: none; transform: translateY(-50%); opacity: .07; pointer-events: none; }
+/* marca de agua de la hoja membretada: trazo de las casas del isotipo de IA, completo */
+.group-trace { position: absolute; z-index: -1; right: max(3%, calc((100% - var(--wrap)) / 2 - 140px)); top: 50%; height: 84%; width: auto; max-width: none; transform: translateY(-50%); opacity: .13; pointer-events: none; }
 .group-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: center; }
 .group-logo { width: min(100%, 340px); }
 .group-copy p { margin-top: 22px; max-width: 54ch; font-size: 1.125rem; color: var(--tinta-suave); }
@@ -337,6 +344,7 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .about-mark { width: 180px; justify-self: start; }
   .group-inner { grid-template-columns: 1fr; gap: 40px; }
   .group-logo { width: 260px; }
+  .group-trace { height: 62%; top: auto; bottom: 4%; transform: none; right: 4%; opacity: .1; }
   .hero-endorse { margin-top: 8px; }
 }
 @media (max-width: 640px) {
