@@ -19,11 +19,10 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 - `css/styles.css`: estilos y paleta (variables en `:root`)
 - `js/main.js`: menú móvil, listado y filtros, ficha, validación de formularios
 - `assets/`: logo en versión crema y verde con fondo transparente, isotipo, favicon. `assets/src/` guarda el original.
-- `fonts/`: tipografías
+- `fonts/`: tipografías. Nexa Light, Regular y Bold (licencia web de Valditerra, de Fontfabric), convertidas a woff2 desde los .otf originales. Montserrat queda como respaldo.
 
 ## Pendientes
 
-- **Nexa**: es una fuente con licencia. Copiar `Nexa-Light.woff2`, `Nexa-Regular.woff2` y `Nexa-Bold.woff2` en `fonts/` y se usan solas. Hasta entonces se ve Montserrat.
 - **Logo en vector** (SVG o AI): los PNG actuales salen de la imagen y pierden nitidez en tamaños grandes.
 - Fotos reales y listado de propiedades (las actuales son de ejemplo, en `js/propiedades.js`).
 - Plazo de tasación a prometer y teléfonos por área, si los hay.
