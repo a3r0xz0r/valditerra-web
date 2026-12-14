@@ -1,80 +1,276 @@
-// Header con fondo al hacer scroll
-const header = document.querySelector('[data-header]');
-const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+// ---------------------------------------------------------------------------
+// Utilidades
+// ---------------------------------------------------------------------------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const DATA = window.PROPIEDADES || [];
+const CFG = window.VALDITERRA || {};
+
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n) => n.toLocaleString('es-AR');
+const precio = (p) => (p.moneda === 'USD' ? 'USD ' : '$ ') + num(p.precio);
+const waLink = (texto) => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(texto)}`;
+const waPropiedad = (p) => waLink(`Hola, quiero consultar por la propiedad ${p.codigo} (${p.titulo}, ${p.zona}).`);
+const fichaUrl = (p) => `propiedad.html?c=${encodeURIComponent(p.codigo)}`;
+const planoSvg = (p, cls = 'plan') => `<svg viewBox="0 0 400 260" aria-hidden="true" class="${cls}"><path d="${p.plano}"/></svg>`;
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><use href="#wa"/></svg>';
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+// Datos clave de una propiedad, en el orden en que se muestran
+function specs(p) {
+  const out = [];
+  if (p.total) out.push(['Superficie', `${num(p.total)} m²`]);
+  if (p.ambientes) out.push(['Ambientes', p.ambientes]);
+  if (p.dormitorios) out.push(['Dormitorios', p.dormitorios]);
+  if (p.cocheras) out.push(['Cochera', p.cocheras]);
+  if (p.frente) out.push(['Frente', p.frente]);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Encabezado y menú móvil (todas las páginas)
+// ---------------------------------------------------------------------------
+const header = $('[data-header]');
+const solid = header && header.hasAttribute('data-solid');
+const onScroll = () => header && header.classList.toggle('is-scrolled', solid || window.scrollY > 24);
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
-// Menú móvil
-const toggle = document.querySelector('[data-menu-toggle]');
-const menu = document.querySelector('[data-menu]');
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') === 'true';
-  toggle.setAttribute('aria-expanded', String(!open));
-  toggle.querySelector('.sr').textContent = open ? 'Abrir menú' : 'Cerrar menú';
-  menu.hidden = open;
-  header.classList.toggle('is-scrolled', !open || window.scrollY > 24);
-});
-menu.addEventListener('click', (e) => {
-  if (e.target.closest('a')) { toggle.click(); }
-});
-
-// Filtro de propiedades destacadas
-const filter = document.querySelector('[data-filter]');
-const listings = [...document.querySelectorAll('[data-listings] .listing')];
-const empty = document.querySelector('[data-empty]');
-const applyFilter = (f) => {
-  filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-  let shown = 0;
-  listings.forEach((el) => {
-    const match = f === 'todas' || el.dataset.op === f;
-    el.hidden = !match;
-    if (match) shown++;
+const toggle = $('[data-menu-toggle]');
+const menu = $('[data-menu]');
+if (toggle && menu) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    $('.sr', toggle).textContent = open ? 'Abrir menú' : 'Cerrar menú';
+    menu.hidden = open;
+    header.classList.toggle('is-scrolled', !open || solid || window.scrollY > 24);
   });
-  empty.hidden = shown > 0;
-};
-filter.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (b) applyFilter(b.dataset.f);
-});
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle.click(); });
+}
 
-// Buscador: en la maqueta lleva al listado filtrado por operación
-document.querySelector('[data-search]').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const op = new FormData(e.target).get('op');
-  applyFilter(op);
-  document.getElementById('propiedades').scrollIntoView();
-});
+// ---------------------------------------------------------------------------
+// Listado de propiedades con filtros (portada)
+// ---------------------------------------------------------------------------
+const grid = $('[data-listings]');
+if (grid) {
+  const filter = $('[data-filter]');
+  const toolbar = $('[data-toolbar]');
+  const empty = $('[data-empty]');
+  const count = $('[data-count]');
+  const currency = $('[data-currency]');
+  const state = { op: 'todas', tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '' };
 
-// Formulario de tasación con validación
-const form = document.querySelector('[data-form]');
-const status = form.querySelector('[data-status]');
-const submit = form.querySelector('[data-submit]');
-const validate = (input) => {
-  const ok = input.checkValidity();
-  input.closest('.field').classList.toggle('is-invalid', !ok);
-  input.setAttribute('aria-invalid', String(!ok));
-  return ok;
-};
-form.querySelectorAll('input').forEach((input) => {
-  input.addEventListener('blur', () => { if (input.value) validate(input); });
-  input.addEventListener('input', () => { if (input.closest('.is-invalid')) validate(input); });
-});
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const inputs = [...form.querySelectorAll('input')];
-  const invalid = inputs.filter((i) => !validate(i));
-  if (invalid.length) {
-    invalid[0].focus();
-    status.textContent = '';
-    return;
+  const card = (p, lead) => {
+    const sp = specs(p).slice(0, lead ? 4 : 3)
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    return `
+      <article class="listing${lead ? ' listing-lead' : ''}">
+        <a class="listing-media" href="${fichaUrl(p)}" aria-label="Ver ${esc(p.titulo)}">
+          ${planoSvg(p)}
+          <span class="tag">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>
+          ${p.aptoCredito ? '<span class="tag tag-alt">Apto crédito</span>' : ''}
+        </a>
+        <div class="listing-body">
+          <p class="code">Cód. ${esc(p.codigo)}</p>
+          <h3><a href="${fichaUrl(p)}">${esc(p.titulo)}</a></h3>
+          <p class="place">${esc(p.zona)}</p>
+          <dl class="specs">${sp}</dl>
+          <p class="price">${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}</p>
+          ${p.expensas ? `<p class="expensas">+ $ ${num(p.expensas)} de expensas</p>` : ''}
+          ${p.contrato ? `<p class="contrato">Contrato ${esc(p.contrato.plazo)} · ajuste ${esc(p.contrato.ajuste)}</p>` : ''}
+          <div class="listing-actions">
+            <a class="link-more" href="${fichaUrl(p)}">Ver ficha ${ARROW}</a>
+            <a class="wa-inline" href="${waPropiedad(p)}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>
+          </div>
+        </div>
+      </article>`;
+  };
+
+  const norm = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  const render = () => {
+    let list = DATA.filter((p) =>
+      (state.op === 'todas' || p.op === state.op) &&
+      (!state.tipo || p.tipo === state.tipo) &&
+      (!state.dorm || p.dormitorios >= Number(state.dorm)) &&
+      (!state.max || state.op === 'todas' || p.precio <= Number(state.max)) &&
+      (!state.codigo || norm(p.codigo).includes(norm(state.codigo))) &&
+      (!state.zona || norm(p.zona).includes(norm(state.zona))));
+
+    if (state.orden) list.sort((a, b) => (state.orden === 'asc' ? a.precio - b.precio : b.precio - a.precio));
+    else list.sort((a, b) => Number(b.destacada) - Number(a.destacada));
+
+    grid.innerHTML = list.map((p, i) => card(p, i === 0 && list.length > 1)).join('');
+    empty.hidden = list.length > 0;
+    count.textContent = `${list.length} ${list.length === 1 ? 'propiedad' : 'propiedades'}.`;
+  };
+
+  const setOp = (op) => {
+    state.op = op;
+    $$('button', filter).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === op)));
+    const max = toolbar.elements.max;
+    max.disabled = op === 'todas';
+    if (op === 'todas') { max.value = ''; state.max = ''; }
+    currency.textContent = op === 'venta' ? '(USD)' : op === 'alquiler' ? '($ por mes)' : '(elegí venta o alquiler)';
+  };
+
+  filter.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) { setOp(b.dataset.f); render(); }
+  });
+  toolbar.addEventListener('input', (e) => {
+    const { name, value } = e.target;
+    if (name in state) state[name] = value;
+    render();
+  });
+  toolbar.addEventListener('submit', (e) => e.preventDefault());
+
+  // Si el código coincide exacto, Enter lleva directo a la ficha
+  toolbar.elements.codigo.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const p = DATA.find((x) => norm(x.codigo) === norm(e.target.value));
+    if (p) window.location.href = fichaUrl(p);
+  });
+
+  $('[data-reset]').addEventListener('click', () => {
+    toolbar.reset();
+    Object.assign(state, { tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '' });
+    setOp('todas');
+    render();
+  });
+
+  // Buscador de la portada: aplica los filtros y baja al listado
+  const search = $('[data-search]');
+  search.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(search);
+    setOp(f.get('op'));
+    state.tipo = f.get('tipo'); toolbar.elements.tipo.value = state.tipo;
+    state.dorm = f.get('dorm'); toolbar.elements.dorm.value = state.dorm;
+    state.zona = f.get('zona');
+    render();
+    $('#propiedades').scrollIntoView();
+  });
+
+  render();
+}
+
+// ---------------------------------------------------------------------------
+// Ficha de propiedad (propiedad.html?c=CODIGO)
+// ---------------------------------------------------------------------------
+const ficha = $('[data-ficha]');
+if (ficha) {
+  const codigo = new URLSearchParams(location.search).get('c');
+  const p = DATA.find((x) => x.codigo === codigo);
+
+  if (!p) {
+    $('[data-ficha-body]').hidden = true;
+    $('[data-ficha-missing]').hidden = false;
+  } else {
+    document.title = `${p.titulo} · ${p.zona} · Valditerra`;
+    const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+
+    set('[data-crumb]', `<a href="index.html#propiedades">Propiedades</a><span>/</span>${p.op === 'venta' ? 'Venta' : 'Alquiler'}<span>/</span>${esc(p.tipo)}`);
+    set('[data-titulo]', esc(p.titulo));
+    set('[data-lugar]', `${esc(p.zona)} · ${esc(p.direccion)}`);
+    set('[data-codigo]', `Cód. ${esc(p.codigo)}`);
+
+    // Galería: fotos de ejemplo (dibujo de línea) hasta tener las reales
+    const fotos = 5;
+    set('[data-galeria]', `
+      <div class="gal-main">${planoSvg(p)}<span class="gal-tag">Foto de ejemplo</span>
+        <span class="gal-count" data-gal-count>1 / ${fotos}</span></div>
+      <div class="gal-thumbs">${Array.from({ length: fotos }, (_, i) =>
+        `<button type="button" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}" data-gal="${i}">${planoSvg(p, 'plan plan-sm')}</button>`).join('')}</div>`);
+    $$('[data-gal]').forEach((b) => b.addEventListener('click', () => {
+      $$('[data-gal]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('[data-gal-count]').textContent = `${Number(b.dataset.gal) + 1} / ${fotos}`;
+    }));
+
+    set('[data-precio]', `${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}`);
+    set('[data-expensas]', p.expensas ? `+ $ ${num(p.expensas)} de expensas` : 'Sin expensas');
+    set('[data-badges]', [
+      `<span class="badge">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>`,
+      p.aptoCredito ? '<span class="badge badge-accent">Apto crédito</span>' : '',
+      p.antiguedad ? `<span class="badge">${esc(p.antiguedad)}</span>` : '',
+    ].join(''));
+    $('[data-wa]').href = waPropiedad(p);
+    $('[data-wa-visita]').href = waLink(`Hola, quiero coordinar una visita a la propiedad ${p.codigo} (${p.titulo}).`);
+    set('[data-corredor]', `Corredora responsable: ${esc(CFG.corredor)} · Mat. ${esc(CFG.matricula)}`);
+
+    const rows = [
+      ['Superficie cubierta', p.cubierta ? `${num(p.cubierta)} m²` : null],
+      ['Superficie total', p.total ? `${num(p.total)} m²` : null],
+      ['Ambientes', p.ambientes || null],
+      ['Dormitorios', p.dormitorios || null],
+      ['Baños', p.banos || null],
+      ['Cocheras', p.cocheras || null],
+      ['Frente', p.frente || null],
+      ['Antigüedad', p.antiguedad || null],
+      ['Apto crédito', p.op === 'venta' ? (p.aptoCredito ? 'Sí' : 'No') : null],
+    ].filter(([, v]) => v !== null);
+    set('[data-caracteristicas]', rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''));
+
+    const cond = $('[data-condiciones]');
+    if (p.contrato) {
+      set('[data-condiciones-list]', `
+        <div><dt>Plazo del contrato</dt><dd>${esc(p.contrato.plazo)}</dd></div>
+        <div><dt>Actualización</dt><dd>${esc(p.contrato.ajuste)}</dd></div>
+        <div><dt>Expensas</dt><dd>${p.expensas ? `$ ${num(p.expensas)} por mes` : 'No tiene'}</dd></div>`);
+    } else if (cond) cond.hidden = true;
+
+    set('[data-descripcion]', `<p>${esc(p.descripcion)}</p>`);
+
+    // Formulario de consulta con el código ya cargado
+    const msg = $('[data-consulta] textarea');
+    if (msg) msg.value = `Hola, quiero más información sobre la propiedad ${p.codigo} (${p.titulo}).`;
+
+    // Otras propiedades de la misma operación
+    const otras = DATA.filter((x) => x.codigo !== p.codigo && x.op === p.op).slice(0, 3);
+    set('[data-otras]', otras.map((x) => `
+      <a class="mini" href="${fichaUrl(x)}">
+        <span class="mini-media">${planoSvg(x)}</span>
+        <span class="code">Cód. ${esc(x.codigo)}</span>
+        <span class="mini-title">${esc(x.titulo)}</span>
+        <span class="mini-meta">${esc(x.zona)} · ${precio(x)}${x.op === 'alquiler' ? ' / mes' : ''}</span>
+      </a>`).join(''));
   }
-  submit.disabled = true;
-  submit.textContent = 'Enviando…';
-  // TODO: conectar con el envío real (email / CRM / WhatsApp)
-  setTimeout(() => {
-    submit.disabled = false;
-    submit.textContent = 'Solicitar tasación';
-    form.reset();
-    status.textContent = 'Recibimos tu pedido. Un asesor se va a comunicar con vos a la brevedad.';
-  }, 900);
+}
+
+// ---------------------------------------------------------------------------
+// Formularios con validación (tasación y consulta)
+// ---------------------------------------------------------------------------
+$$('[data-form]').forEach((form) => {
+  const status = $('[data-status]', form);
+  const submit = $('[data-submit]', form);
+  const label = submit.textContent;
+  const validate = (input) => {
+    const ok = input.checkValidity();
+    const field = input.closest('.field');
+    if (field) field.classList.toggle('is-invalid', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  };
+  const inputs = $$('input:not([type=radio]), textarea', form);
+  inputs.forEach((input) => {
+    input.addEventListener('blur', () => { if (input.value) validate(input); });
+    input.addEventListener('input', () => { if (input.closest('.is-invalid')) validate(input); });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const invalid = inputs.filter((i) => !validate(i));
+    if (invalid.length) { invalid[0].focus(); status.textContent = ''; return; }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    // TODO: conectar con el envío real (email / CRM / WhatsApp)
+    setTimeout(() => {
+      submit.disabled = false;
+      submit.textContent = label;
+      const keep = form.querySelector('textarea')?.value;
+      form.reset();
+      if (keep) form.querySelector('textarea').value = keep;
+      status.textContent = 'Recibimos tu mensaje. Un asesor se va a comunicar con vos a la brevedad.';
+    }, 900);
+  });
 });

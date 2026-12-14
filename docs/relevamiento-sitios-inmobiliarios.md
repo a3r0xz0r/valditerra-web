@@ -59,6 +59,8 @@ Ordenadas por impacto. Las de la **fase 1** se pueden hacer ya en la maqueta. La
 
 ### Fase 1: se puede hacer ya
 
+> **Estado (diciembre 2026):** aplicada en el sitio, salvo lo que necesita datos de Valditerra: teléfonos por área, horarios y plazo de tasación.
+
 | Mejora | Por qué | Visto en |
 |---|---|---|
 | **Tasación como servicio principal:** separar "para vender" y "para alquilar", empezar el formulario por la dirección y poner una promesa clara (plazo a definir por Valditerra). | Es lo que más contactos genera y hoy está al final de la página. | UNO, L.J. Ramos, Vanzini, Alagna, Crestale |
@@ -73,8 +75,8 @@ Ordenadas por impacto. Las de la **fase 1** se pueden hacer ya en la maqueta. La
 
 | Mejora | Por qué | Visto en |
 |---|---|---|
-| **Administración de alquileres como servicio propio**, con lo que incluye (contrato, cobranza, seguimiento, reparaciones). *Si Ingeniería Administrativa ya administra, es el gran diferencial del grupo.* | Es ingreso recurrente y lo que más valoran los propietarios. | Alagna, Dunod, Imperia |
-| **Respaldo del grupo con datos:** años de trayectoria de Ingeniería Administrativa, cantidad de clientes o propiedades administradas, cámaras o colegios. | Una inmobiliaria nueva con el respaldo de un grupo con historia. | Dunod, Interwin, SI |
+| ~~Administración de alquileres~~ **Descartada:** Ingeniería Administrativa solo administra consorcios, no propiedades. El sitio no ofrece administración de alquileres; Alquileres cubre publicar, visitas, garantías y firma del contrato. | | |
+| **Respaldo del grupo con datos:** años de trayectoria de Ingeniería Administrativa, cantidad de consorcios administrados, cámaras o colegios. | Una inmobiliaria nueva con el respaldo de un grupo con historia. | Dunod, Interwin, SI |
 | **Páginas por zona** (por ejemplo, Centro, Pichincha, Fisherton, Funes), según dónde opere Valditerra. | Sirven a la gente y ayudan a aparecer en Google. | SI, Guiñazú |
 | **Guías o blog corto:** cómo se tasa una propiedad, qué papeles pedir al comprar, cómo funciona un contrato de alquiler hoy. | Posicionamiento y confianza, con poco esfuerzo. | SI Inmobiliaria |
 | **Equipo con caras y nombres** (empezando por Natalia Valdivia). | La atención personal es la promesa de Valditerra. | (ausente en casi todos: oportunidad) |
@@ -86,7 +88,6 @@ Ordenadas por impacto. Las de la **fase 1** se pueden hacer ya en la maqueta. La
 |---|---|---|
 | **Cargar las propiedades una sola vez** en un sistema que las publique en el sitio y en los portales (Zonaprop, Argenprop, Mercado Libre). | Evita listados desactualizados, el error más común. | (problema visto en CAI y otros) |
 | **Vista de mapa** en el buscador. | Muy pedida para buscar por zona. | RE/MAX |
-| **Portal para inquilinos y propietarios:** pagos online, reclamos y liquidaciones. | Lo tienen las inmobiliarias más grandes; para el grupo podría conectarse con la administración. | Dunod |
 | **Reserva de turno para tasación** (elegir día y hora). | Baja la fricción del primer contacto. | Ellena |
 
 ---
@@ -102,12 +103,11 @@ Ordenadas por impacto. Las de la **fase 1** se pueden hacer ya en la maqueta. La
 
 ## 5. Preguntas para Valditerra
 
-1. ¿Valditerra va a **administrar alquileres**, o eso lo hace Ingeniería Administrativa? ¿Lo mostramos como servicio del grupo?
-2. ¿En qué **zonas** opera (Centro, Pichincha, Fisherton, Funes, Roldán…)?
-3. ¿Qué **plazo de tasación** pueden prometer? ¿La tasación es sin cargo?
-4. ¿Van a usar un **sistema de gestión de propiedades** que publique en portales? Define cómo se cargan las propiedades en el sitio.
-5. ¿Hay **teléfonos o WhatsApp separados** para ventas y alquileres?
-6. ¿Qué **datos del grupo** podemos publicar (años, cantidad de clientes, servicios)?
+1. ¿En qué **zonas** opera (Centro, Pichincha, Fisherton, Funes, Roldán…)?
+2. ¿Qué **plazo de tasación** pueden prometer? ¿La tasación es sin cargo?
+3. ¿Van a usar un **sistema de gestión de propiedades** que publique en portales? Define cómo se cargan las propiedades en el sitio.
+4. ¿Hay **teléfonos o WhatsApp separados** para ventas y alquileres?
+5. ¿Qué **datos del grupo** podemos publicar (años de trayectoria, cantidad de consorcios administrados)?
 
 ---
 

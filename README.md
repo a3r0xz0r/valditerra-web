@@ -12,9 +12,12 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 
 ## Estructura
 
-- `index.html`: página única (hero con buscador, propiedades destacadas, servicios, nosotros, tasación, contacto)
+- `index.html`: portada (hero con buscador, listado con filtros, tasación, servicios, nosotros, el grupo, contacto)
+- `propiedad.html?c=CÓDIGO`: ficha de cada propiedad
+- `terminos.html`: términos y condiciones (borrador)
+- `js/propiedades.js`: **datos de las propiedades y de contacto**. Para cargar, cambiar o quitar una propiedad se edita solo este archivo; el listado, los filtros y las fichas salen de acá.
 - `css/styles.css`: estilos y paleta (variables en `:root`)
-- `js/main.js`: menú móvil, filtro de propiedades, validación del formulario
+- `js/main.js`: menú móvil, listado y filtros, ficha, validación de formularios
 - `assets/`: logo en versión crema y verde con fondo transparente, isotipo, favicon. `assets/src/` guarda el original.
 - `fonts/`: tipografías
 
@@ -22,9 +25,11 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 
 - **Nexa**: es una fuente con licencia. Copiar `Nexa-Light.woff2`, `Nexa-Regular.woff2` y `Nexa-Bold.woff2` en `fonts/` y se usan solas. Hasta entonces se ve Montserrat.
 - **Logo en vector** (SVG o AI): los PNG actuales salen de la imagen y pierden nitidez en tamaños grandes.
-- Fotos reales y listado de propiedades (las actuales son de ejemplo).
+- Fotos reales y listado de propiedades (las actuales son de ejemplo, en `js/propiedades.js`).
+- Plazo de tasación a prometer y teléfonos por área, si los hay.
+- Revisar los términos y condiciones con un asesor legal.
 - Horarios, links de redes y texto de "Nosotros" y "El grupo" (marcados con `[completar]`).
-- Conectar el formulario de tasación a un envío real (email, CRM o WhatsApp).
+- Conectar los formularios (tasación y consulta) a un envío real (email, CRM o WhatsApp).
 
 ## Marca del grupo
 

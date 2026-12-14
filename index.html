@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
@@ -75,7 +76,16 @@
             </label>
             <label class="field field-grow">
               <span class="field-label">Zona o barrio</span>
-              <input type="text" name="zona" placeholder="Ej.: centro, zona norte…" autocomplete="off">
+              <input type="text" name="zona" placeholder="Ej.: centro, Fisherton…" autocomplete="off">
+            </label>
+            <label class="field field-dorm">
+              <span class="field-label">Dormitorios</span>
+              <select name="dorm">
+                <option value="">Todos</option>
+                <option value="1">1 o más</option>
+                <option value="2">2 o más</option>
+                <option value="3">3 o más</option>
+              </select>
             </label>
             <button class="btn btn-solid search-go" type="submit">
               Buscar
@@ -83,6 +93,9 @@
             </button>
           </div>
         </form>
+        <a class="hero-appraise" href="#tasacion">¿Querés vender o alquilar tu propiedad? <strong>Pedí una tasación</strong>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
 
       <!-- bloque de marca, como el frente de la tarjeta: isotipo y firma del grupo -->
@@ -101,97 +114,117 @@
   <section class="section listings" id="propiedades" aria-labelledby="t-propiedades">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="t-propiedades">Propiedades destacadas</h2>
+        <h2 id="t-propiedades">Propiedades</h2>
         <div class="filter" role="group" aria-label="Filtrar por operación" data-filter>
           <button type="button" aria-pressed="true" data-f="todas">Todas</button>
           <button type="button" aria-pressed="false" data-f="venta">Venta</button>
           <button type="button" aria-pressed="false" data-f="alquiler">Alquiler</button>
         </div>
       </div>
-      <p class="demo-note">Propiedades de ejemplo para la maqueta: se reemplazan por el listado real.</p>
 
-      <div class="listing-grid" data-listings>
+      <form class="toolbar" aria-label="Filtros de propiedades" data-toolbar>
+        <label class="tool">
+          <span>Tipo</span>
+          <select name="tipo">
+            <option value="">Todos</option>
+            <option>Casa</option>
+            <option>Departamento</option>
+            <option>Terreno</option>
+            <option>Local comercial</option>
+          </select>
+        </label>
+        <label class="tool">
+          <span>Dormitorios</span>
+          <select name="dorm">
+            <option value="">Todos</option>
+            <option value="1">1 o más</option>
+            <option value="2">2 o más</option>
+            <option value="3">3 o más</option>
+          </select>
+        </label>
+        <label class="tool">
+          <span>Precio hasta <em data-currency>(elegí venta o alquiler)</em></span>
+          <input name="max" type="number" min="0" step="1000" inputmode="numeric" placeholder="Sin límite" disabled>
+        </label>
+        <label class="tool">
+          <span>Ordenar</span>
+          <select name="orden">
+            <option value="">Destacadas primero</option>
+            <option value="asc">Menor precio</option>
+            <option value="desc">Mayor precio</option>
+          </select>
+        </label>
+        <label class="tool tool-code">
+          <span>Código</span>
+          <input name="codigo" type="text" placeholder="Ej.: VT-101" autocomplete="off" spellcheck="false">
+        </label>
+      </form>
 
-        <article class="listing listing-lead" data-op="venta">
-          <a class="listing-media" href="#" aria-label="Ver casa en barrio parque">
-            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
-              <path d="M40 220h320M80 220V120l90-70 90 70v100M110 220v-60h50v60M190 150h50v40h-50zM260 120h80v100h-80M300 220v-40M170 50v-20h24v39"/>
-            </svg>
-            <span class="tag">Venta</span>
-          </a>
-          <div class="listing-body">
-            <h3><a href="#">Casa en barrio parque</a></h3>
-            <p class="place">Zona norte</p>
-            <dl class="specs">
-              <div><dt>Superficie</dt><dd>240 m²</dd></div>
-              <div><dt>Ambientes</dt><dd>5</dd></div>
-              <div><dt>Dormitorios</dt><dd>3</dd></div>
-              <div><dt>Cochera</dt><dd>2</dd></div>
-            </dl>
-            <p class="price">USD 285.000</p>
-          </div>
-        </article>
+      <p class="demo-note"><span data-count></span> Propiedades de ejemplo para la maqueta: se reemplazan por el listado real.</p>
 
-        <article class="listing" data-op="alquiler">
-          <a class="listing-media" href="#" aria-label="Ver departamento con balcón">
-            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
-              <path d="M130 230V40h140v190M130 80h140M130 120h140M130 160h140M130 200h140M160 230v-30M240 230v-30M100 230h200M200 40V20"/>
-            </svg>
-            <span class="tag">Alquiler</span>
-          </a>
-          <div class="listing-body">
-            <h3><a href="#">Departamento con balcón</a></h3>
-            <p class="place">Centro</p>
-            <dl class="specs">
-              <div><dt>Superficie</dt><dd>68 m²</dd></div>
-              <div><dt>Ambientes</dt><dd>3</dd></div>
-            </dl>
-            <p class="price">$ 650.000 <span>/ mes</span></p>
-          </div>
-        </article>
-
-        <article class="listing" data-op="venta">
-          <a class="listing-media" href="#" aria-label="Ver lote en barrio cerrado">
-            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
-              <path d="M60 200l140-60 140 60-140 50zM200 140v110M130 170l140 60M270 170l-140 60M40 120c40-20 80-20 120 0s80 20 120 0 80-20 100 0"/>
-            </svg>
-            <span class="tag">Venta</span>
-          </a>
-          <div class="listing-body">
-            <h3><a href="#">Lote en barrio cerrado</a></h3>
-            <p class="place">Afueras</p>
-            <dl class="specs">
-              <div><dt>Superficie</dt><dd>800 m²</dd></div>
-              <div><dt>Servicios</dt><dd>Todos</dd></div>
-            </dl>
-            <p class="price">USD 62.000</p>
-          </div>
-        </article>
-
-        <article class="listing" data-op="alquiler">
-          <a class="listing-media" href="#" aria-label="Ver local comercial a la calle">
-            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
-              <path d="M70 230V70h260v160M70 110h260M70 70l20-30h220l20 30M110 230v-90h80v90M220 140h80v60h-80zM40 230h320"/>
-            </svg>
-            <span class="tag">Alquiler</span>
-          </a>
-          <div class="listing-body">
-            <h3><a href="#">Local comercial a la calle</a></h3>
-            <p class="place">Microcentro</p>
-            <dl class="specs">
-              <div><dt>Superficie</dt><dd>95 m²</dd></div>
-              <div><dt>Frente</dt><dd>8 m</dd></div>
-            </dl>
-            <p class="price">$ 1.200.000 <span>/ mes</span></p>
-          </div>
-        </article>
-
+      <div class="listing-grid" data-listings aria-live="polite"></div>
+      <noscript><p class="empty">Para ver las propiedades activá JavaScript o escribinos por WhatsApp.</p></noscript>
+      <div class="empty" hidden data-empty>
+        <p>No encontramos propiedades con esos filtros.</p>
+        <button class="btn btn-solid" type="button" data-reset>Ver todas</button>
       </div>
-      <p class="empty" hidden data-empty>No hay propiedades destacadas para esta operación por ahora.</p>
 
-      <a class="link-more" href="#">Ver todas las propiedades
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+    </div>
+  </section>
+
+  <!-- TASACION -->
+  <section class="section appraisal" id="tasacion" aria-labelledby="t-tasacion">
+    <div class="wrap appraisal-inner">
+      <div class="appraisal-copy">
+        <h2 id="t-tasacion">¿Cuánto vale tu propiedad?</h2>
+        <p>Tasamos para vender o para alquilar. Contanos dónde está y un asesor te contacta para coordinar la visita.</p>
+        <ul class="appraisal-steps">
+          <li><strong>Visita</strong> a la propiedad, en el día y horario que te quede cómodo.</li>
+          <li><strong>Comparables reales</strong> de la zona, no solo precios publicados.</li>
+          <li><strong>Informe claro</strong> con el valor sugerido y cómo llegamos a él.</li>
+        </ul>
+      </div>
+      <form class="form" novalidate data-form>
+        <fieldset class="segmented field-wide">
+          <legend class="field-label">¿Para qué la querés tasar?</legend>
+          <label><input type="radio" name="objetivo" value="venta" checked><span>Para vender</span></label>
+          <label><input type="radio" name="objetivo" value="alquiler"><span>Para alquilar</span></label>
+        </fieldset>
+        <label class="field field-wide">
+          <span class="field-label">Dirección de la propiedad</span>
+          <input name="direccion" type="text" autocomplete="street-address" placeholder="Calle, número y barrio" required>
+          <span class="field-error" data-error>Indicá la dirección aproximada para preparar la tasación.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Tipo de propiedad</span>
+          <select name="tipo">
+            <option>Casa</option>
+            <option>Departamento</option>
+            <option>Terreno</option>
+            <option>Local comercial</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Nombre y apellido</span>
+          <input name="nombre" type="text" autocomplete="name" required>
+          <span class="field-error" data-error>Ingresá tu nombre para que sepamos cómo llamarte.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Teléfono</span>
+          <input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +()\-]{8,}">
+          <span class="field-error" data-error>Ingresá un teléfono con código de área, por ejemplo 341 555 5555.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Email <small>(opcional)</small></span>
+          <input name="email" type="email" autocomplete="email">
+          <span class="field-error" data-error>Revisá el email: parece incompleto.</span>
+        </label>
+        <div class="form-foot field-wide">
+          <button class="btn btn-accent" type="submit" data-submit>Solicitar tasación</button>
+          <p class="form-status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -210,11 +243,12 @@
         </li>
         <li>
           <h3>Alquileres</h3>
-          <p>Gestión integral para propietarios e inquilinos: contratos, garantías, cobranzas y seguimiento durante todo el plazo.</p>
+          <p>Publicamos tu propiedad, coordinamos las visitas, verificamos las garantías y te acompañamos hasta la firma del contrato. Si buscás dónde vivir, te ayudamos a encontrarlo.</p>
         </li>
         <li>
           <h3>Tasaciones</h3>
-          <p>Un valor de mercado fundado en comparables reales de la zona, con un informe claro para decidir con tranquilidad.</p>
+          <p>Para vender o para alquilar: un valor de mercado fundado en comparables reales de la zona, con un informe claro para decidir con tranquilidad.</p>
+          <a class="service-link" href="#tasacion">Pedir una tasación</a>
         </li>
       </ol>
     </div>
@@ -243,58 +277,12 @@
       <img class="group-logo" src="assets/ia/ia-isologotipo-verde.svg" alt="Ingeniería Administrativa" width="348" height="149">
       <div class="group-copy">
         <h2 id="t-grupo">Una marca del grupo Ingeniería Administrativa</h2>
-        <p>Valditerra es la marca de negocios inmobiliarios de Ingeniería Administrativa. Cada operación cuenta con el respaldo, la estructura y la forma de trabajar del grupo.</p>
-        <p class="placeholder-note">[Completar: trayectoria y servicios de Ingeniería Administrativa.]</p>
+        <p>Ingeniería Administrativa se especializa en la administración de consorcios. Valditerra suma al grupo la compra, venta, alquiler y tasación de propiedades, con el respaldo, la estructura y la forma de trabajar del grupo.</p>
+        <p class="placeholder-note">[Completar: trayectoria de Ingeniería Administrativa y dirección de su sitio web.]</p>
         <a class="link-more" href="#">Conocé el grupo
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- TASACION -->
-  <section class="section appraisal" id="tasacion" aria-labelledby="t-tasacion">
-    <div class="wrap appraisal-inner">
-      <div class="appraisal-copy">
-        <h2 id="t-tasacion">¿Cuánto vale tu propiedad?</h2>
-        <p>Dejanos tus datos y un asesor te contacta para coordinar una tasación sin cargo.</p>
-      </div>
-      <form class="form" novalidate data-form>
-        <label class="field">
-          <span class="field-label">Nombre y apellido</span>
-          <input name="nombre" type="text" autocomplete="name" required>
-          <span class="field-error" data-error>Ingresá tu nombre para que sepamos cómo llamarte.</span>
-        </label>
-        <label class="field">
-          <span class="field-label">Teléfono</span>
-          <input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +()\-]{8,}">
-          <span class="field-error" data-error>Ingresá un teléfono con código de área, por ejemplo 11 5555 5555.</span>
-        </label>
-        <label class="field">
-          <span class="field-label">Email <small>(opcional)</small></span>
-          <input name="email" type="email" autocomplete="email">
-          <span class="field-error" data-error>Revisá el email: parece incompleto.</span>
-        </label>
-        <label class="field">
-          <span class="field-label">Tipo de propiedad</span>
-          <select name="tipo">
-            <option>Casa</option>
-            <option>Departamento</option>
-            <option>Terreno</option>
-            <option>Local comercial</option>
-            <option>Otro</option>
-          </select>
-        </label>
-        <label class="field field-wide">
-          <span class="field-label">Dirección de la propiedad</span>
-          <input name="direccion" type="text" autocomplete="street-address" required>
-          <span class="field-error" data-error>Indicá la dirección aproximada para preparar la tasación.</span>
-        </label>
-        <div class="form-foot field-wide">
-          <button class="btn btn-accent" type="submit" data-submit>Solicitar tasación</button>
-          <p class="form-status" role="status" aria-live="polite" data-status></p>
-        </div>
-      </form>
     </div>
   </section>
 
@@ -338,15 +326,16 @@
   </div>
   <div class="wrap footer-legal">
     <p>© 2026 Valditerra Negocios Inmobiliarios, una marca del grupo Ingeniería Administrativa.</p>
-    <p>Natalia Valdivia, Corredora Inmobiliaria, Matrícula 2783.</p>
+    <p>Natalia Valdivia, Corredora Inmobiliaria, Matrícula 2783 · <a href="terminos.html">Términos y condiciones</a></p>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5493416390957?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20una%20propiedad." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
   <span class="wa-label">Escribinos</span>
 </a>
 
+<script src="js/propiedades.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
