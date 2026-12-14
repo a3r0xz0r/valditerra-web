@@ -73,6 +73,8 @@ Ordenadas por impacto. Las de la **fase 1** se pueden hacer ya en la maqueta. La
 
 ### Fase 2: necesita decisiones o contenido de Valditerra
 
+> **Estado (diciembre 2026):** páginas por barrio (Centro, Pichincha, Fisherton y Zona norte) y dos guías armadas con textos de ejemplo, para revisar. El resto espera datos de Valditerra.
+
 | Mejora | Por qué | Visto en |
 |---|---|---|
 | ~~Administración de alquileres~~ **Descartada:** Ingeniería Administrativa solo administra consorcios, no propiedades. El sitio no ofrece administración de alquileres; Alquileres cubre publicar, visitas, garantías y firma del contrato. | | |

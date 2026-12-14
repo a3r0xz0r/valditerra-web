@@ -15,6 +15,9 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 - `index.html`: portada (hero con buscador, listado con filtros, tasación, servicios, nosotros, el grupo, contacto)
 - `propiedad.html?c=CÓDIGO`: ficha de cada propiedad
 - `terminos.html`: términos y condiciones (borrador)
+- `zona.html?z=barrio`: página de cada barrio, con su descripción y sus propiedades
+- `guia-tasacion.html`, `guia-comprar.html`: guías de ejemplo
+- `js/zonas.js`: **datos de los barrios** (nombre, textos y qué zonas de `propiedades.js` incluye). Para sumar un barrio se edita solo este archivo.
 - `js/propiedades.js`: **datos de las propiedades y de contacto**. Para cargar, cambiar o quitar una propiedad se edita solo este archivo; el listado, los filtros y las fichas salen de acá.
 - `css/styles.css`: estilos y paleta (variables en `:root`)
 - `js/main.js`: menú móvil, listado y filtros, ficha, validación de formularios
@@ -27,6 +30,7 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 - Fotos reales y listado de propiedades (las actuales son de ejemplo, en `js/propiedades.js`).
 - Plazo de tasación a prometer y teléfonos por área, si los hay.
 - Revisar los términos y condiciones con un asesor legal.
+- Revisar los textos de ejemplo de los barrios y las guías, y confirmar en qué barrios trabaja Valditerra.
 - Horarios, links de redes y texto de "Nosotros" y "El grupo" (marcados con `[completar]`).
 - Conectar los formularios (tasación y consulta) a un envío real (email, CRM o WhatsApp).
 

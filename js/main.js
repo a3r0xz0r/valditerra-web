@@ -27,6 +27,39 @@ function specs(p) {
   return out;
 }
 
+// Tarjeta de propiedad (portada y páginas de barrio)
+const card = (p, lead) => {
+  const sp = specs(p).slice(0, lead ? 4 : 3)
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  return `
+    <article class="listing${lead ? ' listing-lead' : ''}">
+      <a class="listing-media" href="${fichaUrl(p)}" aria-label="Ver ${esc(p.titulo)}">
+        ${planoSvg(p)}
+        <span class="tag">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>
+        ${p.aptoCredito ? '<span class="tag tag-alt">Apto crédito</span>' : ''}
+      </a>
+      <div class="listing-body">
+        <p class="code">Cód. ${esc(p.codigo)}</p>
+        <h3><a href="${fichaUrl(p)}">${esc(p.titulo)}</a></h3>
+        <p class="place">${esc(p.zona)}</p>
+        <dl class="specs">${sp}</dl>
+        <p class="price">${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}</p>
+        ${p.expensas ? `<p class="expensas">+ $ ${num(p.expensas)} de expensas</p>` : ''}
+        ${p.contrato ? `<p class="contrato">Contrato ${esc(p.contrato.plazo)} · ajuste ${esc(p.contrato.ajuste)}</p>` : ''}
+        <div class="listing-actions">
+          <a class="link-more" href="${fichaUrl(p)}">Ver ficha ${ARROW}</a>
+          <a class="wa-inline" href="${waPropiedad(p)}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>
+        </div>
+      </div>
+    </article>`;
+};
+
+
+const ZONAS = window.ZONAS || [];
+const zonaDe = (p) => ZONAS.find((z) => z.incluye.includes(p.zona));
+const zonaUrl = (z) => `zona.html?z=${encodeURIComponent(z.slug)}`;
+const enZona = (z) => DATA.filter((p) => z.incluye.includes(p.zona));
+
 // ---------------------------------------------------------------------------
 // Encabezado y menú móvil (todas las páginas)
 // ---------------------------------------------------------------------------
@@ -60,32 +93,6 @@ if (grid) {
   const count = $('[data-count]');
   const currency = $('[data-currency]');
   const state = { op: 'todas', tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '' };
-
-  const card = (p, lead) => {
-    const sp = specs(p).slice(0, lead ? 4 : 3)
-      .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-    return `
-      <article class="listing${lead ? ' listing-lead' : ''}">
-        <a class="listing-media" href="${fichaUrl(p)}" aria-label="Ver ${esc(p.titulo)}">
-          ${planoSvg(p)}
-          <span class="tag">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>
-          ${p.aptoCredito ? '<span class="tag tag-alt">Apto crédito</span>' : ''}
-        </a>
-        <div class="listing-body">
-          <p class="code">Cód. ${esc(p.codigo)}</p>
-          <h3><a href="${fichaUrl(p)}">${esc(p.titulo)}</a></h3>
-          <p class="place">${esc(p.zona)}</p>
-          <dl class="specs">${sp}</dl>
-          <p class="price">${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}</p>
-          ${p.expensas ? `<p class="expensas">+ $ ${num(p.expensas)} de expensas</p>` : ''}
-          ${p.contrato ? `<p class="contrato">Contrato ${esc(p.contrato.plazo)} · ajuste ${esc(p.contrato.ajuste)}</p>` : ''}
-          <div class="listing-actions">
-            <a class="link-more" href="${fichaUrl(p)}">Ver ficha ${ARROW}</a>
-            <a class="wa-inline" href="${waPropiedad(p)}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>
-          </div>
-        </div>
-      </article>`;
-  };
 
   const norm = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -185,7 +192,8 @@ if (ficha) {
 
     set('[data-crumb]', `<a href="index.html#propiedades">Propiedades</a><span>/</span>${p.op === 'venta' ? 'Venta' : 'Alquiler'}<span>/</span>${esc(p.tipo)}`);
     set('[data-titulo]', esc(p.titulo));
-    set('[data-lugar]', `${esc(p.zona)} · ${esc(p.direccion)}`);
+    const z = zonaDe(p);
+    set('[data-lugar]', `${z ? `<a href="${zonaUrl(z)}">${esc(p.zona)}</a>` : esc(p.zona)} · ${esc(p.direccion)}`);
     set('[data-codigo]', `Cód. ${esc(p.codigo)}`);
 
     // Galería: fotos de ejemplo (dibujo de línea) hasta tener las reales
@@ -271,6 +279,46 @@ if (ficha) {
         <span class="mini-title">${esc(x.titulo)}</span>
         <span class="mini-meta">${esc(x.zona)} · ${precio(x)}${x.op === 'alquiler' ? ' / mes' : ''}</span>
       </a>`).join(''));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Barrios: lista de la portada y página de cada barrio (zona.html?z=slug)
+// ---------------------------------------------------------------------------
+const zonasList = $('[data-zonas]');
+if (zonasList) {
+  zonasList.innerHTML = ZONAS.map((z) => {
+    const n = enZona(z).length;
+    return `
+      <li><a class="zona-row" href="${zonaUrl(z)}">
+        <span class="zona-name">${esc(z.nombre)}</span>
+        <span class="zona-sum">${esc(z.resumen)}</span>
+        <span class="zona-count">${n ? `${n} ${n === 1 ? 'propiedad' : 'propiedades'}` : 'Ver barrio'} ${ARROW}</span>
+      </a></li>`;
+  }).join('');
+}
+
+const zonaPage = $('[data-zona-page]');
+if (zonaPage) {
+  const z = ZONAS.find((x) => x.slug === new URLSearchParams(location.search).get('z'));
+  if (!z) {
+    $('[data-zona-body]').hidden = true;
+    $('[data-zona-missing]').hidden = false;
+  } else {
+    document.title = `Propiedades en ${z.nombre}, Rosario · Valditerra`;
+    const meta = $('meta[name="description"]');
+    if (meta) meta.content = `Propiedades en venta y alquiler en ${z.nombre}, Rosario. ${z.resumen}`;
+    const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+    $$('[data-zona-nombre]').forEach((el) => { el.textContent = z.nombre; });
+    set('[data-zona-texto]', z.texto.map((t) => `<p>${esc(t)}</p>`).join(''));
+    set('[data-zona-puntos]', z.puntos.map((t) => `<li>${esc(t)}</li>`).join(''));
+    const props = enZona(z);
+    set('[data-zona-listado]', props.map((p) => card(p, false)).join(''));
+    $('[data-zona-empty]').hidden = props.length > 0;
+    set('[data-zona-count]', props.length ? `${props.length} ${props.length === 1 ? 'propiedad publicada' : 'propiedades publicadas'}.` : '');
+    $('[data-zona-wa]').href = waLink(`Hola, estoy buscando una propiedad en ${z.nombre}. ¿Me avisan si ingresa algo?`);
+    set('[data-zona-otras]', ZONAS.filter((x) => x !== z).map((x) =>
+      `<li><a href="${zonaUrl(x)}">${esc(x.nombre)} ${ARROW}</a></li>`).join(''));
   }
 }
 
