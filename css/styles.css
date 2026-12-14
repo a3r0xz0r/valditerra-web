@@ -39,7 +39,7 @@
   --hero-endorse-h: 64px;
   --line: 1px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --header-h: 76px;
+  --header-h: 92px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -102,26 +102,26 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   transition: background-color .4s var(--ease-out), box-shadow .4s var(--ease-out);
 }
 .site-header.is-scrolled { background: rgba(66, 70, 58, .96); box-shadow: 0 6px 24px -12px rgba(20, 22, 16, .5); }
-.header-inner { display: flex; align-items: center; gap: 40px; height: var(--header-h); }
-.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-.brand img { width: 26px; }
+.header-inner { display: flex; align-items: center; gap: 32px; height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: 18px; text-decoration: none; }
+.brand img { width: 44px; height: auto; }
 .brand-text { display: grid; justify-items: center; line-height: 1; }
-.brand-name { font-size: 1.05rem; font-weight: 400; letter-spacing: .26em; margin-right: -.26em; text-transform: uppercase; }
+.brand-name { font-size: 1.4rem; font-weight: 400; letter-spacing: .26em; margin-right: -.26em; text-transform: uppercase; }
 .brand-tag {
-  display: flex; align-items: center; gap: .7em; margin-top: 7px;
-  font-size: .5625rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; opacity: .9;
+  display: flex; align-items: center; gap: .7em; margin-top: 9px;
+  font-size: .625rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; opacity: .9;
 }
 .brand-tag::before, .brand-tag::after { content: ""; width: 14px; height: 1px; background: currentColor; }
-.nav { display: flex; gap: 32px; margin-left: auto; }
+.nav { display: flex; gap: 26px; margin-left: auto; white-space: nowrap; }
 .nav a { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
 .nav a:hover { background-size: 100% 1px; }
-.header-cta { min-height: 42px; }
+.header-cta { min-height: 42px; white-space: nowrap; padding-inline: 1.3em; }
 .site-header .btn-accent { border-color: var(--terracota-btn); }
 .menu-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 10px; }
 .menu-toggle svg { fill: none; stroke: var(--crema); stroke-width: 1.4; }
 .mobile-menu { background: var(--olivo-hondo); padding: 8px var(--gutter) 28px; display: grid; }
 .mobile-menu[hidden] { display: none; }
-@media (min-width: 1021px) { .mobile-menu { display: none; } }
+@media (min-width: 1241px) { .mobile-menu { display: none; } }
 .mobile-menu a { padding: 14px 0; border-bottom: var(--line) solid rgba(216, 195, 160, .28); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: .875rem; }
 
 /* Hero ------------------------------------------------------------------- */
@@ -332,9 +332,11 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 
 /* Responsive ------------------------------------------------------------- */
-@media (max-width: 1020px) {
+@media (max-width: 1240px) {
   .nav, .header-cta { display: none; }
   .menu-toggle { display: block; }
+}
+@media (max-width: 1020px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-mark { order: -1; width: 150px; justify-self: start; }
   .listing-grid { grid-template-columns: 1fr 1fr; }
@@ -348,7 +350,11 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .hero-endorse { margin-top: 8px; }
 }
 @media (max-width: 640px) {
-  :root { --header-h: 64px; }
+  :root { --header-h: 76px; }
+  .brand { gap: 14px; }
+  .brand img { width: 36px; }
+  .brand-name { font-size: 1.2rem; }
+  .brand-tag { font-size: .5625rem; letter-spacing: .2em; }
   .search-fields { flex-direction: column; }
   .search .field { border-right: 0; border-bottom: var(--line) solid var(--crema-3); }
   .search-go { min-height: 52px; }
