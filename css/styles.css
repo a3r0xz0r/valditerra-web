@@ -25,7 +25,12 @@
   --crema-3: #ddd2bd;
   --tinta: #2c3026;
   --tinta-suave: #575c4c;
-  --arcilla: #a9744f;      /* acento "terra", usar con moderación */
+  /* Acentos (contraste medido, ver README) */
+  --terracota: #8a4b30;    /* textos, precios y links sobre crema · 6:1 */
+  --terracota-btn: #9a5a3c;/* fondo de botón con texto crema · 4,8:1 */
+  --terracota-btn-hover: #844a30;
+  --arena: #d8c3a0;        /* detalles sobre verde hondo · 5,6:1 · sobre noche 7,6:1 */
+  --focus: var(--terracota);
   --error: #9b3d2c;
 
   --font: "Nexa", "Montserrat", ui-sans-serif, sans-serif;
@@ -60,8 +65,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 button, input, select { font: inherit; color: inherit; }
 
 ::selection { background: var(--olivo); color: var(--crema); }
+.hero, .services, .site-footer, .mobile-menu { --focus: var(--arena); }
 .hero ::selection, .services ::selection, .site-footer ::selection { background: var(--crema); color: var(--olivo-hondo); }
-:focus-visible { outline: 1.5px solid var(--arcilla); outline-offset: 3px; border-radius: 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 1px; }
 html { scrollbar-color: var(--olivo) var(--crema-2); }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--crema-2); }
@@ -86,6 +92,8 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .btn-line:hover { background: var(--crema); color: var(--olivo-hondo); border-color: var(--crema); }
 .btn-solid { background: var(--olivo-hondo); color: var(--crema); border-color: var(--olivo-hondo); }
 .btn-solid:hover { background: var(--olivo-noche); border-color: var(--olivo-noche); }
+.btn-accent { background: var(--terracota-btn); color: var(--crema); border-color: var(--terracota-btn); }
+.btn-accent:hover { background: var(--terracota-btn-hover); border-color: var(--terracota-btn-hover); }
 .btn[disabled] { opacity: .55; cursor: progress; }
 
 /* Header ----------------------------------------------------------------- */
@@ -102,12 +110,13 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .nav a { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
 .nav a:hover { background-size: 100% 1px; }
 .header-cta { min-height: 42px; }
+.site-header .btn-accent { border-color: var(--terracota-btn); }
 .menu-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 10px; }
 .menu-toggle svg { fill: none; stroke: var(--crema); stroke-width: 1.4; }
 .mobile-menu { background: var(--olivo-hondo); padding: 8px var(--gutter) 28px; display: grid; }
 .mobile-menu[hidden] { display: none; }
 @media (min-width: 1021px) { .mobile-menu { display: none; } }
-.mobile-menu a { padding: 14px 0; border-bottom: var(--line) solid rgba(246, 238, 224, .18); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: .875rem; }
+.mobile-menu a { padding: 14px 0; border-bottom: var(--line) solid rgba(216, 195, 160, .28); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: .875rem; }
 
 /* Hero ------------------------------------------------------------------- */
 .hero {
@@ -147,11 +156,11 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .search-op input { position: absolute; opacity: 0; pointer-events: none; }
 .search-op span {
   display: block; padding: 12px 22px; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  border: var(--line) solid transparent; border-bottom: 0; color: rgba(246, 238, 224, .7);
+  border: var(--line) solid transparent; border-bottom: 0; color: rgba(247, 242, 232, .88);
   transition: color .3s, background-color .3s;
 }
 .search-op input:checked + span { background: var(--crema); color: var(--olivo-hondo); }
-.search-op input:focus-visible + span { outline: 1.5px solid var(--arcilla); outline-offset: -3px; }
+.search-op input:focus-visible + span { outline: 1.5px solid var(--focus); outline-offset: -3px; }
 .search-op label:hover span { color: var(--crema); }
 .search-op input:checked + span:hover { color: var(--olivo-hondo); }
 .search-fields {
@@ -162,7 +171,7 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .search .field-grow { flex: 1; }
 .search .field-label { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); font-weight: 600; }
 .search select, .search input { border: 0; background: transparent; padding: 2px 0; font-size: 1rem; outline: none; width: 100%; }
-.search .field:focus-within { box-shadow: inset 0 -2px 0 var(--arcilla); }
+.search .field:focus-within { box-shadow: inset 0 -2px 0 var(--focus); }
 .search ::placeholder { color: #7a7e6e; }
 .search-go { min-height: auto; padding-inline: 1.8em; }
 
@@ -214,12 +223,13 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .specs div + div { padding-left: 22px; border-left: var(--line) solid var(--crema-3); }
 .specs dt { font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); }
 .specs dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
-.price { margin-top: 18px; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.price { color: var(--terracota); margin-top: 18px; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 .listing-lead .price { font-size: 1.6rem; }
 .price span { font-size: .875rem; font-weight: 400; color: var(--tinta-suave); }
 .empty { margin-top: 48px; padding: 40px; border: var(--line) dashed var(--crema-3); text-align: center; color: var(--tinta-suave); }
 
 .link-more {
+  color: var(--terracota);
   margin-top: 64px; display: inline-flex; align-items: center; gap: .7em;
   font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
   padding-bottom: 6px; border-bottom: var(--line) solid currentColor;
@@ -232,10 +242,10 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .service-list { list-style: none; margin: 0; padding: 0; counter-reset: s; }
 .service-list li {
   display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 36px 0;
-  border-top: var(--line) solid rgba(246, 238, 224, .22);
+  border-top: var(--line) solid rgba(216, 195, 160, .35);
 }
-.service-list li:last-child { border-bottom: var(--line) solid rgba(246, 238, 224, .22); }
-.service-list h3 { font-size: 1.6rem; font-weight: 300; }
+.service-list li:last-child { border-bottom: var(--line) solid rgba(216, 195, 160, .35); }
+.service-list h3 { font-size: 1.6rem; font-weight: 300; color: var(--arena); }
 .service-list p { color: rgba(246, 238, 224, .8); max-width: 42ch; }
 
 /* Nosotros */
@@ -243,7 +253,7 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .about-inner { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; align-items: center; }
 .about-mark { width: min(100%, 320px); justify-self: center; opacity: .9; }
 .about-copy p { margin-top: 24px; max-width: 60ch; font-size: 1.125rem; color: var(--tinta-suave); }
-.about-copy p.placeholder-note { font-size: .875rem; color: var(--arcilla); }
+.about-copy p.placeholder-note { font-size: .875rem; color: var(--terracota); }
 
 /* Tasación */
 .appraisal { padding-top: 0; }
@@ -261,7 +271,7 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 }
 .form select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23575c4c' stroke-width='1.4'/%3E%3C/svg%3E") right center / 18px no-repeat; cursor: pointer; }
 .form input:hover, .form select:hover { border-color: var(--tinta); }
-.form input:focus, .form select:focus { outline: none; border-bottom: 2px solid var(--arcilla); }
+.form input:focus, .form select:focus { outline: none; border-bottom: 2px solid var(--focus); }
 .field-error { display: none; font-size: .875rem; color: var(--error); }
 .field.is-invalid input { border-bottom-color: var(--error); }
 .field.is-invalid .field-error { display: block; }
@@ -273,11 +283,11 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .footer-inner { display: grid; grid-template-columns: 300px 1fr; gap: 80px; align-items: start; }
 .footer-logo { width: 220px; }
 .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.footer-cols h2 { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(246, 238, 224, .7); }
+.footer-cols h2 { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--arena); }
 .footer-cols ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .footer-cols a { text-decoration: none; }
 .footer-cols a:hover { text-decoration: underline; }
-.footer-legal { margin-top: 72px; padding-top: 24px; border-top: var(--line) solid rgba(246, 238, 224, .16); font-size: .8125rem; color: rgba(246, 238, 224, .7); }
+.footer-legal { margin-top: 72px; padding-top: 24px; border-top: var(--line) solid rgba(216, 195, 160, .25); font-size: .8125rem; color: rgba(246, 238, 224, .7); }
 
 /* Respaldo del grupo ------------------------------------------------------ */
 .endorse { display: flex; align-items: center; gap: 22px; }
@@ -296,11 +306,11 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 
 .group { position: relative; overflow: hidden; isolation: isolate; background: var(--crema); }
 /* trazo gigante del isotipo, como en el dorso de la tarjeta */
-.group-trace { position: absolute; z-index: -1; right: -6%; top: 50%; width: min(52vw, 620px); transform: translateY(-50%); opacity: .09; pointer-events: none; }
+.group-trace { position: absolute; z-index: -1; right: -6%; top: 50%; height: min(67.7vw, 807px); width: auto; max-width: none; transform: translateY(-50%); opacity: .07; pointer-events: none; }
 .group-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: center; }
 .group-logo { width: min(100%, 340px); }
 .group-copy p { margin-top: 22px; max-width: 54ch; font-size: 1.125rem; color: var(--tinta-suave); }
-.group-copy p.placeholder-note { font-size: .875rem; color: var(--arcilla); }
+.group-copy p.placeholder-note { font-size: .875rem; color: var(--terracota); }
 .group-copy .link-more { margin-top: 36px; }
 
 /* trazo del isotipo en servicios, como en el frente de la tarjeta */

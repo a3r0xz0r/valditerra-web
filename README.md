@@ -29,3 +29,19 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 ## Marca del grupo
 
 Valditerra es una marca del grupo Ingeniería Administrativa. Su logo está en `assets/ia/`, sacado del PDF original (`Isologotipo.pdf`) sin modificar la forma, solo el color: versión verde institucional `#525e4f` y versión crema para fondos verdes.
+
+## Paleta
+
+Contraste medido con la fórmula WCAG (mínimo 4,5:1 para texto normal, 3:1 para títulos grandes).
+
+| Color | Hex | Uso |
+|---|---|---|
+| Verde institucional | `#626959` | fondo del inicio; encima solo texto crema (5,1:1) |
+| Verde hondo | `#42463a` | fondo de Servicios y del menú móvil |
+| Noche | `#2f3229` | pie de página |
+| Crema | `#f7f2e8` | fondo claro; texto tinta `#2c3026` (12:1) |
+| Crema 2 | `#ece3d2` | fondo de Nosotros |
+| Terracota | `#8a4b30` | precios, links y textos destacados sobre crema (6:1) |
+| Terracota botón | `#9a5a3c` | botón "Tasar mi propiedad" y envío del formulario, texto crema (4,8:1) |
+| Arena | `#d8c3a0` | detalles sobre verdes oscuros: títulos de servicios, encabezados del pie, líneas (5,6:1) |
+| Verde IA | `#525e4f` | solo para el logo de Ingeniería Administrativa |
