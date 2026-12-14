@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valditerra · Negocios Inmobiliarios</title>
+  <meta name="description" content="Valditerra Negocios Inmobiliarios: compra, venta, alquiler y tasación de propiedades con asesoramiento personal.">
+  <meta name="theme-color" content="#595e4f">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="fonts/montserrat-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#" aria-label="Valditerra, inicio">
+      <img src="assets/isotipo-crema.png" alt="" width="28" height="36">
+      <span class="brand-name">Valditerra</span>
+    </a>
+    <nav class="nav" aria-label="Principal" data-nav>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-line header-cta" href="#tasacion">Tasar mi propiedad</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+      <span class="sr">Abrir menú</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="menu-movil" hidden data-menu>
+    <a href="#propiedades">Propiedades</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#tasacion">Tasar mi propiedad</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>Propiedades con <em>fundamento</em>.</h1>
+        <p class="lead">Compra, venta, alquiler y tasaciones con un asesoramiento personal que acompaña cada decisión, desde la primera visita hasta la escritura.</p>
+
+        <form class="search" role="search" aria-label="Buscar propiedades" data-search>
+          <fieldset class="search-op">
+            <legend class="sr">Operación</legend>
+            <label><input type="radio" name="op" value="venta" checked><span>Comprar</span></label>
+            <label><input type="radio" name="op" value="alquiler"><span>Alquilar</span></label>
+          </fieldset>
+          <div class="search-fields">
+            <label class="field">
+              <span class="field-label">Tipo</span>
+              <select name="tipo">
+                <option value="">Todos</option>
+                <option>Casa</option>
+                <option>Departamento</option>
+                <option>Terreno</option>
+                <option>Local comercial</option>
+              </select>
+            </label>
+            <label class="field field-grow">
+              <span class="field-label">Zona o barrio</span>
+              <input type="text" name="zona" placeholder="Ej.: centro, zona norte…" autocomplete="off">
+            </label>
+            <button class="btn btn-solid search-go" type="submit">
+              Buscar
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-mark" aria-hidden="true">
+        <img src="assets/isotipo-crema.png" alt="" width="506" height="659">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPIEDADES -->
+  <section class="section listings" id="propiedades" aria-labelledby="t-propiedades">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="t-propiedades">Propiedades destacadas</h2>
+        <div class="filter" role="group" aria-label="Filtrar por operación" data-filter>
+          <button type="button" aria-pressed="true" data-f="todas">Todas</button>
+          <button type="button" aria-pressed="false" data-f="venta">Venta</button>
+          <button type="button" aria-pressed="false" data-f="alquiler">Alquiler</button>
+        </div>
+      </div>
+      <p class="demo-note">Propiedades de ejemplo para la maqueta: se reemplazan por el listado real.</p>
+
+      <div class="listing-grid" data-listings>
+
+        <article class="listing listing-lead" data-op="venta">
+          <a class="listing-media" href="#" aria-label="Ver casa en barrio parque">
+            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
+              <path d="M40 220h320M80 220V120l90-70 90 70v100M110 220v-60h50v60M190 150h50v40h-50zM260 120h80v100h-80M300 220v-40M170 50v-20h24v39"/>
+            </svg>
+            <span class="tag">Venta</span>
+          </a>
+          <div class="listing-body">
+            <h3><a href="#">Casa en barrio parque</a></h3>
+            <p class="place">Zona norte</p>
+            <dl class="specs">
+              <div><dt>Superficie</dt><dd>240 m²</dd></div>
+              <div><dt>Ambientes</dt><dd>5</dd></div>
+              <div><dt>Dormitorios</dt><dd>3</dd></div>
+              <div><dt>Cochera</dt><dd>2</dd></div>
+            </dl>
+            <p class="price">USD 285.000</p>
+          </div>
+        </article>
+
+        <article class="listing" data-op="alquiler">
+          <a class="listing-media" href="#" aria-label="Ver departamento con balcón">
+            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
+              <path d="M130 230V40h140v190M130 80h140M130 120h140M130 160h140M130 200h140M160 230v-30M240 230v-30M100 230h200M200 40V20"/>
+            </svg>
+            <span class="tag">Alquiler</span>
+          </a>
+          <div class="listing-body">
+            <h3><a href="#">Departamento con balcón</a></h3>
+            <p class="place">Centro</p>
+            <dl class="specs">
+              <div><dt>Superficie</dt><dd>68 m²</dd></div>
+              <div><dt>Ambientes</dt><dd>3</dd></div>
+            </dl>
+            <p class="price">$ 650.000 <span>/ mes</span></p>
+          </div>
+        </article>
+
+        <article class="listing" data-op="venta">
+          <a class="listing-media" href="#" aria-label="Ver lote en barrio cerrado">
+            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
+              <path d="M60 200l140-60 140 60-140 50zM200 140v110M130 170l140 60M270 170l-140 60M40 120c40-20 80-20 120 0s80 20 120 0 80-20 100 0"/>
+            </svg>
+            <span class="tag">Venta</span>
+          </a>
+          <div class="listing-body">
+            <h3><a href="#">Lote en barrio cerrado</a></h3>
+            <p class="place">Afueras</p>
+            <dl class="specs">
+              <div><dt>Superficie</dt><dd>800 m²</dd></div>
+              <div><dt>Servicios</dt><dd>Todos</dd></div>
+            </dl>
+            <p class="price">USD 62.000</p>
+          </div>
+        </article>
+
+        <article class="listing" data-op="alquiler">
+          <a class="listing-media" href="#" aria-label="Ver local comercial a la calle">
+            <svg viewBox="0 0 400 260" aria-hidden="true" class="plan">
+              <path d="M70 230V70h260v160M70 110h260M70 70l20-30h220l20 30M110 230v-90h80v90M220 140h80v60h-80zM40 230h320"/>
+            </svg>
+            <span class="tag">Alquiler</span>
+          </a>
+          <div class="listing-body">
+            <h3><a href="#">Local comercial a la calle</a></h3>
+            <p class="place">Microcentro</p>
+            <dl class="specs">
+              <div><dt>Superficie</dt><dd>95 m²</dd></div>
+              <div><dt>Frente</dt><dd>8 m</dd></div>
+            </dl>
+            <p class="price">$ 1.200.000 <span>/ mes</span></p>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty" hidden data-empty>No hay propiedades destacadas para esta operación por ahora.</p>
+
+      <a class="link-more" href="#">Ver todas las propiedades
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section services" id="servicios" aria-labelledby="t-servicios">
+    <div class="wrap services-inner">
+      <h2 id="t-servicios">Lo que hacemos,<br>de principio a fin.</h2>
+      <ol class="service-list">
+        <li>
+          <h3>Venta</h3>
+          <p>Valuamos, fotografiamos y publicamos tu propiedad. Filtramos interesados y te acompañamos en la negociación y la firma.</p>
+        </li>
+        <li>
+          <h3>Compra</h3>
+          <p>Buscamos con vos según lo que necesitás, verificamos la documentación y cuidamos cada detalle hasta la escritura.</p>
+        </li>
+        <li>
+          <h3>Alquileres</h3>
+          <p>Gestión integral para propietarios e inquilinos: contratos, garantías, cobranzas y seguimiento durante todo el plazo.</p>
+        </li>
+        <li>
+          <h3>Tasaciones</h3>
+          <p>Un valor de mercado fundado en comparables reales de la zona, con un informe claro para decidir con tranquilidad.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="section about" id="nosotros" aria-labelledby="t-nosotros">
+    <div class="wrap about-inner">
+      <img class="about-mark" src="assets/isotipo-verde.png" alt="" width="506" height="659">
+      <div class="about-copy">
+        <h2 id="t-nosotros">Valle y tierra.<br>Un nombre que habla de raíces.</h2>
+        <p>En Valditerra entendemos que detrás de cada operación hay una familia, una inversión o un proyecto de vida. Por eso trabajamos con pocas propiedades a la vez, con información transparente y con la misma persona acompañándote de principio a fin.</p>
+        <p class="placeholder-note">[Texto provisorio: completar con la historia y el equipo de Valditerra.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASACION -->
+  <section class="section appraisal" id="tasacion" aria-labelledby="t-tasacion">
+    <div class="wrap appraisal-inner">
+      <div class="appraisal-copy">
+        <h2 id="t-tasacion">¿Cuánto vale tu propiedad?</h2>
+        <p>Dejanos tus datos y un asesor te contacta para coordinar una tasación sin cargo.</p>
+      </div>
+      <form class="form" novalidate data-form>
+        <label class="field">
+          <span class="field-label">Nombre y apellido</span>
+          <input name="nombre" type="text" autocomplete="name" required>
+          <span class="field-error" data-error>Ingresá tu nombre para que sepamos cómo llamarte.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Teléfono</span>
+          <input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +()\-]{8,}">
+          <span class="field-error" data-error>Ingresá un teléfono con código de área, por ejemplo 11 5555 5555.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Email <small>(opcional)</small></span>
+          <input name="email" type="email" autocomplete="email">
+          <span class="field-error" data-error>Revisá el email: parece incompleto.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Tipo de propiedad</span>
+          <select name="tipo">
+            <option>Casa</option>
+            <option>Departamento</option>
+            <option>Terreno</option>
+            <option>Local comercial</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="field field-wide">
+          <span class="field-label">Dirección de la propiedad</span>
+          <input name="direccion" type="text" autocomplete="street-address" required>
+          <span class="field-error" data-error>Indicá la dirección aproximada para preparar la tasación.</span>
+        </label>
+        <div class="form-foot field-wide">
+          <button class="btn btn-solid" type="submit" data-submit>Solicitar tasación</button>
+          <p class="form-status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contacto">
+  <div class="wrap footer-inner">
+    <img class="footer-logo" src="assets/logo-crema.png" alt="Valditerra, Negocios Inmobiliarios" width="900" height="894">
+    <div class="footer-cols">
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="#">WhatsApp [completar]</a></li>
+          <li><a href="#">info@[completar]</a></li>
+          <li>Dirección de la oficina [completar]</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Horarios</h2>
+        <ul>
+          <li>Lunes a viernes [completar]</li>
+          <li>Sábados [completar]</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seguinos</h2>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2026 Valditerra Negocios Inmobiliarios. Matrícula [completar].</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
