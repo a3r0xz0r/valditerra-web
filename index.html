@@ -122,7 +122,12 @@
         </div>
       </div>
 
-      <form class="toolbar" aria-label="Filtros de propiedades" data-toolbar>
+      <button class="toolbar-toggle" type="button" aria-expanded="false" aria-controls="filtros" data-toolbar-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Filtrar y ordenar <span class="toolbar-count" data-toolbar-count hidden></span>
+      </button>
+
+      <form class="toolbar" id="filtros" aria-label="Filtros de propiedades" data-toolbar>
         <label class="tool">
           <span>Tipo</span>
           <select name="tipo">
@@ -142,11 +147,11 @@
             <option value="3">3 o más</option>
           </select>
         </label>
-        <label class="tool">
+        <label class="tool tool-wide">
           <span>Precio hasta <em data-currency>(elegí venta o alquiler)</em></span>
           <input name="max" type="number" min="0" step="1000" inputmode="numeric" placeholder="Sin límite" disabled>
         </label>
-        <label class="tool">
+        <label class="tool tool-wide">
           <span>Ordenar</span>
           <select name="orden">
             <option value="">Destacadas primero</option>

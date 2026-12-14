@@ -104,7 +104,19 @@ if (grid) {
     grid.innerHTML = list.map((p, i) => card(p, i === 0 && list.length > 1)).join('');
     empty.hidden = list.length > 0;
     count.textContent = `${list.length} ${list.length === 1 ? 'propiedad' : 'propiedades'}.`;
+    const activos = ['tipo', 'dorm', 'max', 'orden', 'codigo', 'zona'].filter((k) => state[k]).length;
+    toggleCount.hidden = !activos;
+    toggleCount.textContent = activos ? `(${activos})` : '';
   };
+
+  // En el celular los filtros quedan plegados detrás de un botón
+  const toggle = $('[data-toolbar-toggle]');
+  const toggleCount = $('[data-toolbar-count]');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toolbar.classList.toggle('is-open', open);
+  });
 
   const setOp = (op) => {
     state.op = op;
