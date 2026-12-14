@@ -108,10 +108,10 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .brand-text { display: grid; justify-items: center; line-height: 1; }
 .brand-name { font-size: 1.4rem; font-weight: 400; letter-spacing: .26em; margin-right: -.26em; text-transform: uppercase; }
 .brand-tag {
-  display: flex; align-items: center; gap: .7em; margin-top: 9px;
-  font-size: .625rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; opacity: .9;
+  display: flex; align-items: center; gap: .7em; margin-top: 8px;
+  font-size: .5rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; opacity: .9;
 }
-.brand-tag::before, .brand-tag::after { content: ""; width: 14px; height: 1px; background: currentColor; }
+.brand-tag::before, .brand-tag::after { content: ""; width: 12px; height: 1px; background: currentColor; }
 .nav { display: flex; gap: 26px; margin-left: auto; white-space: nowrap; }
 .nav a { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); }
 .nav a:hover { background-size: 100% 1px; }
@@ -302,7 +302,13 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   padding-right: 22px; border-right: var(--line) solid currentColor; line-height: 2.6;
 }
 .endorse img { height: var(--hero-endorse-h); width: auto; }
-.hero-endorse { grid-column: 1 / -1; margin-top: 24px; color: rgba(247, 242, 232, .85); }
+/* firma del grupo en la portada: franja propia al pie del hero, como en la tarjeta */
+.hero-endorse {
+  grid-column: 1 / -1; margin-top: 40px; padding-top: 32px; gap: 32px;
+  border-top: var(--line) solid rgba(216, 195, 160, .35);
+  color: var(--crema); --hero-endorse-h: 92px;
+}
+.hero-endorse .endorse-label { font-size: .8125rem; letter-spacing: .22em; padding-right: 32px; line-height: 4.2; }
 
 .broker { margin-top: 36px; }
 .broker::before { content: ""; display: block; width: 48px; height: 1px; background: currentColor; margin-bottom: 20px; opacity: .6; }
@@ -347,14 +353,14 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .group-inner { grid-template-columns: 1fr; gap: 40px; }
   .group-logo { width: 260px; }
   .group-trace { height: 62%; top: auto; bottom: 4%; transform: none; right: 4%; opacity: .1; }
-  .hero-endorse { margin-top: 8px; }
+  .hero-endorse { margin-top: 16px; --hero-endorse-h: 76px; }
 }
 @media (max-width: 640px) {
   :root { --header-h: 76px; }
   .brand { gap: 14px; }
   .brand img { width: 36px; }
   .brand-name { font-size: 1.2rem; }
-  .brand-tag { font-size: .5625rem; letter-spacing: .2em; }
+  .brand-tag { font-size: .4375rem; letter-spacing: .2em; margin-top: 6px; }
   .search-fields { flex-direction: column; }
   .search .field { border-right: 0; border-bottom: var(--line) solid var(--crema-3); }
   .search-go { min-height: 52px; }
@@ -364,6 +370,8 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .endorse { gap: 16px; }
   .endorse-label { padding-right: 16px; }
+  .hero-endorse { gap: 18px; padding-top: 24px; --hero-endorse-h: 62px; }
+  .hero-endorse .endorse-label { padding-right: 18px; font-size: .6875rem; line-height: 3.4; }
   :root { --hero-endorse-h: 52px; }
   .specs { grid-template-columns: 1fr 1fr; }
   .specs div, .specs div + div { padding: 12px 0 0; margin: 0; border-left: 0; }
