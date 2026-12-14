@@ -82,6 +82,16 @@ if (toggle && menu) {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle.click(); });
 }
 
+// Menú "Nosotros" desplegable (clic o teclado; con el mouse se abre solo)
+$$('[data-navgroup]').forEach((g) => {
+  const btn = $('.nav-parent', g);
+  const close = () => btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true')));
+  document.addEventListener('click', (e) => { if (!g.contains(e.target)) close(); });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });
+  $$('a', g).forEach((a) => a.addEventListener('click', () => { close(); a.blur(); }));
+});
+
 // ---------------------------------------------------------------------------
 // Listado de propiedades con filtros (portada)
 // ---------------------------------------------------------------------------
