@@ -143,6 +143,14 @@ html { scrollbar-color: var(--olivo) var(--crema-2); }
 .menu-toggle svg { fill: none; stroke: var(--crema); stroke-width: 1.4; }
 .mobile-menu { background: var(--olivo-hondo); padding: 8px var(--gutter) 28px; display: grid; }
 .mobile-menu[hidden] { display: none; }
+.mobile-menu { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
+/* "El grupo" en el celular: mismo orden que el desplegable de escritorio */
+.mm-sub { display: grid; padding-top: 14px; border-bottom: var(--line) solid rgba(216, 195, 160, .28); }
+.mm-sub-t { font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; }
+.mobile-menu .mm-sub a { padding: 12px 0 12px 18px; border-bottom: 0; font-size: .8125rem; color: rgba(247, 242, 232, .85); }
+.mobile-menu .mm-sub a:last-child { padding-bottom: 16px; }
+/* con el menú abierto, el botón de WhatsApp no tapa las opciones */
+body:has(.mobile-menu:not([hidden])) .wa-float { display: none; }
 @media (min-width: 1211px) { .mobile-menu { display: none; } }
 .mobile-menu a { padding: 14px 0; border-bottom: var(--line) solid rgba(216, 195, 160, .28); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: .875rem; }
 
