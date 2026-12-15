@@ -163,7 +163,9 @@ body:has(.mobile-menu:not([hidden])) .wa-float { display: none; }
 
 
 /* Secciones -------------------------------------------------------------- */
-.section { padding: clamp(80px, 11vw, 148px) 0; }
+.section { --sec-pad: clamp(80px, 11vw, 148px); padding: var(--sec-pad) 0; }
+/* al llegar desde el menú, el título queda justo debajo del encabezado */
+.section[id] { scroll-margin-top: calc(40px - var(--sec-pad)); }
 .section h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
 
 /* Propiedades */
@@ -742,7 +744,7 @@ div.empty[hidden] { display: none; }
 .search .search-appraise { display: none; }
 
 /* Propiedades destacadas */
-.destacadas { padding-top: clamp(48px, 5vw, 64px); }
+.section.destacadas { padding-top: clamp(48px, 5vw, 64px); scroll-margin-top: calc(40px - clamp(48px, 5vw, 64px)); }
 .destacadas .section-head { align-items: baseline; }
 .listing-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
 .destacadas .demo-note { margin-top: 40px; }
