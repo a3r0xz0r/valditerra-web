@@ -217,6 +217,8 @@ if (ficha) {
     $('[data-ficha-missing]').hidden = false;
   } else {
     document.title = `${p.titulo} · ${p.zona} · Valditerra`;
+    const metaDesc = $('meta[name="description"]');
+    if (metaDesc) metaDesc.content = `${p.titulo} en ${p.op === 'venta' ? 'venta' : 'alquiler'}, ${p.zona}, Rosario. ${precio(p)}. Valditerra Negocios Inmobiliarios.`;
     const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
 
     set('[data-crumb]', `<a href="propiedades.html">Propiedades</a><span>/</span>${p.op === 'venta' ? 'Venta' : 'Alquiler'}<span>/</span>${esc(p.tipo)}`);

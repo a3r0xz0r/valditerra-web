@@ -12,17 +12,29 @@ Abrir http://localhost:8000. Las fuentes necesitan un servidor: abriendo el arch
 
 ## Estructura
 
-- `index.html`: portada (hero con buscador, listado con filtros, tasación, servicios, nosotros, el grupo, contacto)
+- `index.html`: portada (foto, buscador, destacadas, barrios, tasación, servicios, guías, nosotros, el grupo, contacto)
+- `propiedades.html`: listado completo con filtros. Acepta filtros por la URL (`?op=venta&tipo=Casa&dorm=2&zona=centro`), que es lo que usa el buscador de la portada.
 - `propiedad.html?c=CÓDIGO`: ficha de cada propiedad
-- `terminos.html`: términos y condiciones (borrador)
 - `zona.html?z=barrio`: página de cada barrio, con su descripción y sus propiedades
 - `guia-tasacion.html`, `guia-comprar.html`: guías de ejemplo
-- `js/zonas.js`: **datos de los barrios** (nombre, textos y qué zonas de `propiedades.js` incluye). Para sumar un barrio se edita solo este archivo.
-- `js/propiedades.js`: **datos de las propiedades y de contacto**. Para cargar, cambiar o quitar una propiedad se edita solo este archivo; el listado, los filtros y las fichas salen de acá.
+- `terminos.html`: términos y condiciones (borrador)
+- `404.html`: página de "no encontrada"
+- `js/propiedades.js`: **datos de las propiedades y de contacto**. Para cargar, cambiar o quitar una propiedad se edita solo este archivo; la portada, el listado, los filtros y las fichas salen de acá. `destacada: true` la muestra en la portada (se toman las 3 primeras).
+- `js/zonas.js`: **datos de los barrios** (nombre, textos y qué zonas de `propiedades.js` incluye).
+- `assets/fotos/`: fotos de las propiedades (webp). Cada propiedad lista las suyas en `fotos`; la primera es la portada de la tarjeta.
 - `css/styles.css`: estilos y paleta (variables en `:root`)
-- `js/main.js`: menú móvil, listado y filtros, ficha, validación de formularios
-- `assets/`: logo en versión crema y verde con fondo transparente, isotipo, favicon. `assets/src/` guarda el original.
-- `fonts/`: tipografías. Nexa Light, Regular y Bold (licencia web de Valditerra, de Fontfabric), convertidas a woff2 desde los .otf originales. Montserrat queda como respaldo.
+- `js/main.js`: menú, buscador, listado y filtros, ficha y galería, barrios, formularios
+- `assets/`: logo crema y verde, isotipo, favicon, `compartir.jpg` (imagen que aparece al compartir el link). `assets/src/` guarda el original.
+- `fonts/`: Nexa Light, Regular y Bold (licencia web de Valditerra, de Fontfabric), en woff2. Montserrat queda como respaldo.
+- `robots.txt`, `.htaccess`: para buscadores y para el hosting futuro (el `.htaccess` lo ignora GitHub Pages).
+
+## Pasar a un hosting propio
+
+El sitio son archivos estáticos: se suben tal cual (por FTP o el administrador de archivos) a la carpeta pública del hosting (`public_html`). Al tener el dominio definitivo:
+
+1. Reemplazar `https://a3r0xz0r.github.io/valditerra-web/` por el dominio nuevo en las etiquetas `og:` de cada página y en los datos estructurados de `index.html`.
+2. Agregar `sitemap.xml` con las URLs del dominio y sumarlo en `robots.txt`.
+3. Si el hosting tiene PHP, se puede sumar un panel `/admin` para cargar propiedades y conectar los formularios por email.
 
 ## Pendientes
 
