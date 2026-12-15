@@ -29,6 +29,7 @@ window.PROPIEDADES = [
     destacada: true,
     descripcion: 'Casa en dos plantas sobre lote de 420 m², con jardín y galería. Living comedor con salida al parque, cocina independiente, tres dormitorios (uno en suite) y cochera doble.',
     plano: 'M40 220h320M80 220V120l90-70 90 70v100M110 220v-60h50v60M190 150h50v40h-50zM260 120h80v100h-80M300 220v-40M170 50v-20h24v39',
+    fotos: ['assets/fotos/casa.webp', 'assets/fotos/living.webp'],
   },
   {
     codigo: 'AL-204',
@@ -47,6 +48,7 @@ window.PROPIEDADES = [
     destacada: true,
     descripcion: 'Departamento al frente con balcón corrido, dos dormitorios con placard, cocina integrada y lavadero. Edificio con ascensor y portero eléctrico.',
     plano: 'M130 230V40h140v190M130 80h140M130 120h140M130 160h140M130 200h140M160 230v-30M240 230v-30M100 230h200M200 40V20',
+    fotos: ['assets/fotos/living.webp', 'assets/fotos/edificio.webp'],
   },
   {
     codigo: 'VT-117',
@@ -64,6 +66,7 @@ window.PROPIEDADES = [
     destacada: true,
     descripcion: 'Lote de 800 m² en barrio cerrado con seguridad, todos los servicios y calles internas. Escritura inmediata.',
     plano: 'M60 200l140-60 140 60-140 50zM200 140v110M130 170l140 60M270 170l-140 60M40 120c40-20 80-20 120 0s80 20 120 0 80-20 100 0',
+    fotos: ['assets/fotos/lote.webp'],
   },
   {
     codigo: 'AL-230',
@@ -79,9 +82,10 @@ window.PROPIEDADES = [
     ambientes: 2, dormitorios: 0, banos: 1, cocheras: 0,
     frente: '8 m',
     contrato: { plazo: '36 meses', ajuste: 'IPC cada 3 meses' },
-    destacada: true,
+    destacada: false,
     descripcion: 'Local con 8 m de frente vidriado sobre calle comercial, salón principal, depósito y baño. Apto gastronomía a confirmar.',
     plano: 'M70 230V70h260v160M70 110h260M70 70l20-30h220l20 30M110 230v-90h80v90M220 140h80v60h-80zM40 230h320',
+    fotos: ['assets/fotos/edificio.webp'],
   },
   {
     codigo: 'VT-122',
@@ -100,6 +104,7 @@ window.PROPIEDADES = [
     destacada: false,
     descripcion: 'Departamento a estrenar con terraza propia, parrillero y cochera. Edificio con amenities.',
     plano: 'M120 230V60h160v170M120 100h160M120 140h160M120 180h160M280 100h50v40h-50M90 230h220',
+    fotos: ['assets/fotos/edificio.webp', 'assets/fotos/living.webp'],
   },
   {
     codigo: 'AL-241',
@@ -118,5 +123,6 @@ window.PROPIEDADES = [
     destacada: false,
     descripcion: 'Casa en una planta con patio y parrilla, tres dormitorios, living amplio y cochera cubierta.',
     plano: 'M50 220h300M80 220V130h240v90M80 130l120-70 120 70M120 220v-50h40v50M200 160h80v35h-80z',
+    fotos: ['assets/fotos/casa.webp', 'assets/fotos/living.webp'],
   },
 ];

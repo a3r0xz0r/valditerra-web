@@ -25,7 +25,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="Principal" data-nav>
-      <a href="#propiedades">Propiedades</a>
+      <a href="propiedades.html">Propiedades</a>
       <a href="#barrios">Barrios</a>
       <a href="#servicios">Servicios</a>
       <a href="#guias">Guías</a>
@@ -40,12 +40,11 @@
     </nav>
     <a class="btn btn-accent header-cta" href="#tasacion">Tasar mi propiedad</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
-      <span class="sr">Abrir menú</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      <span class="menu-label" aria-hidden="true">Menú</span><span class="sr">Abrir menú</span>
     </button>
   </div>
   <div class="mobile-menu" id="menu-movil" hidden data-menu>
-    <a href="#propiedades">Propiedades</a>
+    <a href="propiedades.html">Propiedades</a>
     <a href="#barrios">Barrios</a>
     <a href="#servicios">Servicios</a>
     <a href="#guias">Guías</a>
@@ -65,85 +64,32 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-photo">
+      <img src="assets/fotos/edificio.webp" alt="Edificio con balcones verdes sobre una calle arbolada" width="886" height="442" fetchpriority="high">
+    </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>Propiedades con <em>fundamento</em>.</h1>
-        <p class="lead">Compra, venta, alquiler y tasaciones con un asesoramiento personal que acompaña cada decisión, desde la primera visita hasta la escritura.</p>
-
-        <form class="search" role="search" aria-label="Buscar propiedades" data-search>
-          <fieldset class="search-op">
-            <legend class="sr">Operación</legend>
-            <label><input type="radio" name="op" value="venta" checked><span>Comprar</span></label>
-            <label><input type="radio" name="op" value="alquiler"><span>Alquilar</span></label>
-          </fieldset>
-          <div class="search-fields">
-            <label class="field">
-              <span class="field-label">Tipo</span>
-              <select name="tipo">
-                <option value="">Todos</option>
-                <option>Casa</option>
-                <option>Departamento</option>
-                <option>Terreno</option>
-                <option>Local comercial</option>
-              </select>
-            </label>
-            <label class="field field-grow">
-              <span class="field-label">Zona o barrio</span>
-              <input type="text" name="zona" placeholder="Ej.: centro, Fisherton…" autocomplete="off">
-            </label>
-            <label class="field field-dorm">
-              <span class="field-label">Dormitorios</span>
-              <select name="dorm">
-                <option value="">Todos</option>
-                <option value="1">1 o más</option>
-                <option value="2">2 o más</option>
-                <option value="3">3 o más</option>
-              </select>
-            </label>
-            <button class="btn btn-solid search-go" type="submit">
-              Buscar
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-        </form>
-        <a class="hero-appraise" href="#tasacion">¿Querés vender o alquilar tu propiedad? <span class="nowrap"><strong>Pedí una tasación</strong>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </div>
-
-      <!-- bloque de marca, como el frente de la tarjeta: isotipo y firma del grupo -->
-      <div class="hero-brand">
-        <img class="hero-mark" src="assets/isotipo-crema.png" alt="" aria-hidden="true" width="506" height="659">
+        <p class="lead">Compra, venta, alquiler y tasaciones con asesoramiento personal, desde la primera visita hasta la escritura.</p>
         <div class="endorse hero-endorse">
           <span class="endorse-label">Del grupo</span>
           <img src="assets/ia/ia-isologotipo-crema.svg" alt="Ingeniería Administrativa" width="348" height="149">
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- PROPIEDADES -->
-  <section class="section listings" id="propiedades" aria-labelledby="t-propiedades">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="t-propiedades">Propiedades</h2>
-        <div class="filter" role="group" aria-label="Filtrar por operación" data-filter>
-          <button type="button" aria-pressed="true" data-f="todas">Todas</button>
-          <button type="button" aria-pressed="false" data-f="venta">Venta</button>
-          <button type="button" aria-pressed="false" data-f="alquiler">Alquiler</button>
-        </div>
-      </div>
-
-      <button class="toolbar-toggle" type="button" aria-expanded="false" aria-controls="filtros" data-toolbar-toggle>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-        Filtrar y ordenar <span class="toolbar-count" data-toolbar-count hidden></span>
-      </button>
-
-      <form class="toolbar" id="filtros" aria-label="Filtros de propiedades" data-toolbar>
-        <label class="tool">
-          <span>Tipo</span>
+  <!-- BUSCADOR -->
+  <div class="wrap hero-tools">
+    <form class="search" role="search" aria-label="Buscar propiedades" action="propiedades.html" data-search>
+      <fieldset class="search-op">
+        <legend class="sr">Operación</legend>
+        <label><input type="radio" name="op" value="venta" checked><span>Comprar</span></label>
+        <label><input type="radio" name="op" value="alquiler"><span>Alquilar</span></label>
+      </fieldset>
+      <div class="search-fields">
+        <label class="field field-tipo">
+          <span class="field-label">Tipo de propiedad</span>
           <select name="tipo">
             <option value="">Todos</option>
             <option>Casa</option>
@@ -152,8 +98,12 @@
             <option>Local comercial</option>
           </select>
         </label>
-        <label class="tool">
-          <span>Dormitorios</span>
+        <label class="field field-zona">
+          <span class="field-label">Zona o barrio</span>
+          <input type="text" name="zona" placeholder="Ej.: Centro, Fisherton" autocomplete="off">
+        </label>
+        <label class="field field-dorm">
+          <span class="field-label">Dormitorios</span>
           <select name="dorm">
             <option value="">Todos</option>
             <option value="1">1 o más</option>
@@ -161,33 +111,25 @@
             <option value="3">3 o más</option>
           </select>
         </label>
-        <label class="tool tool-wide">
-          <span>Precio hasta <em data-currency>(elegí venta o alquiler)</em></span>
-          <input name="max" type="number" min="0" step="1000" inputmode="numeric" placeholder="Sin límite" disabled>
-        </label>
-        <label class="tool tool-wide">
-          <span>Ordenar</span>
-          <select name="orden">
-            <option value="">Destacadas primero</option>
-            <option value="asc">Menor precio</option>
-            <option value="desc">Mayor precio</option>
-          </select>
-        </label>
-        <label class="tool tool-code">
-          <span>Código</span>
-          <input name="codigo" type="text" placeholder="Ej.: VT-101" autocomplete="off" spellcheck="false">
-        </label>
-      </form>
-
-      <p class="demo-note"><span data-count></span> Propiedades de ejemplo para la maqueta: se reemplazan por el listado real.</p>
-
-      <div class="listing-grid" data-listings aria-live="polite"></div>
-      <noscript><p class="empty">Para ver las propiedades activá JavaScript o escribinos por WhatsApp.</p></noscript>
-      <div class="empty" hidden data-empty>
-        <p>No encontramos propiedades con esos filtros.</p>
-        <button class="btn btn-solid" type="button" data-reset>Ver todas</button>
+        <button class="btn btn-accent search-go" type="submit">Buscar propiedades <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
+      <a class="search-appraise" href="#tasacion">Pedí una tasación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </form>
+    <div class="hero-appraise">
+      <p>¿Querés vender o alquilar tu propiedad?</p>
+      <a href="#tasacion">Pedí una tasación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
 
+  <!-- PROPIEDADES DESTACADAS -->
+  <section class="section destacadas" id="propiedades" aria-labelledby="t-destacadas">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="t-destacadas">Propiedades destacadas</h2>
+        <a class="ver-todas" href="propiedades.html">Ver todas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="listing-grid listing-3" data-destacadas></div>
+      <p class="demo-note">Propiedades y fotos de ejemplo para la maqueta: se reemplazan por las reales.</p>
     </div>
   </section>
 
@@ -384,7 +326,7 @@
 
 <a class="wa-float" href="https://wa.me/5493416390957?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20una%20propiedad." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-  <span class="wa-label">Escribinos</span>
+  <span class="wa-label">WhatsApp · Escribinos</span>
 </a>
 
 <script src="js/propiedades.js" defer></script>

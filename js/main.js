@@ -13,6 +13,9 @@ const waLink = (texto) => `https://wa.me/${CFG.whatsapp}?text=${encodeURICompone
 const waPropiedad = (p) => waLink(`Hola, quiero consultar por la propiedad ${p.codigo} (${p.titulo}, ${p.zona}).`);
 const fichaUrl = (p) => `propiedad.html?c=${encodeURIComponent(p.codigo)}`;
 const planoSvg = (p, cls = 'plan') => `<svg viewBox="0 0 400 260" aria-hidden="true" class="${cls}"><path d="${p.plano}"/></svg>`;
+const fotoDe = (p, i = 0, cls = '') => (p.fotos && p.fotos[i]
+  ? `<img class="foto ${cls}" src="${esc(p.fotos[i])}" alt="" loading="lazy" decoding="async">`
+  : planoSvg(p, cls ? `plan ${cls}` : 'plan'));
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><use href="#wa"/></svg>';
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -34,7 +37,7 @@ const card = (p, lead) => {
   return `
     <article class="listing${lead ? ' listing-lead' : ''}">
       <a class="listing-media" href="${fichaUrl(p)}" aria-label="Ver ${esc(p.titulo)}">
-        ${planoSvg(p)}
+        ${fotoDe(p)}
         <span class="tag">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>
         ${p.aptoCredito ? '<span class="tag tag-alt">Apto crédito</span>' : ''}
       </a>
@@ -76,6 +79,8 @@ if (toggle && menu) {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
     $('.sr', toggle).textContent = open ? 'Abrir menú' : 'Cerrar menú';
+    const lbl = $('.menu-label', toggle);
+    if (lbl) lbl.textContent = open ? 'Menú' : 'Cerrar';
     menu.hidden = open;
     header.classList.toggle('is-scrolled', !open || solid || window.scrollY > 24);
   });
@@ -179,20 +184,24 @@ if (grid) {
     render();
   });
 
-  // Buscador de la portada: aplica los filtros y baja al listado
-  const search = $('[data-search]');
-  search.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(search);
-    setOp(f.get('op'));
-    state.tipo = f.get('tipo'); toolbar.elements.tipo.value = state.tipo;
-    state.dorm = f.get('dorm'); toolbar.elements.dorm.value = state.dorm;
-    state.zona = f.get('zona');
-    render();
-    $('#propiedades').scrollIntoView();
+  // Búsqueda que llega desde la portada (propiedades.html?op=...&tipo=...)
+  const q = new URLSearchParams(location.search);
+  if (['venta', 'alquiler'].includes(q.get('op'))) setOp(q.get('op'));
+  ['tipo', 'dorm'].forEach((k) => {
+    const v = q.get(k) || '';
+    if (v && [...toolbar.elements[k].options].some((o) => (o.value || o.text) === v)) {
+      state[k] = v; toolbar.elements[k].value = v;
+    }
   });
+  state.zona = (q.get('zona') || '').trim();
 
   render();
+}
+
+const destacadas = $('[data-destacadas]');
+if (destacadas) {
+  const lista = DATA.filter((p) => p.destacada).concat(DATA.filter((p) => !p.destacada)).slice(0, 3);
+  destacadas.innerHTML = lista.map((p) => card(p, false)).join('');
 }
 
 // ---------------------------------------------------------------------------
@@ -210,24 +219,25 @@ if (ficha) {
     document.title = `${p.titulo} · ${p.zona} · Valditerra`;
     const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
 
-    set('[data-crumb]', `<a href="index.html#propiedades">Propiedades</a><span>/</span>${p.op === 'venta' ? 'Venta' : 'Alquiler'}<span>/</span>${esc(p.tipo)}`);
+    set('[data-crumb]', `<a href="propiedades.html">Propiedades</a><span>/</span>${p.op === 'venta' ? 'Venta' : 'Alquiler'}<span>/</span>${esc(p.tipo)}`);
     set('[data-titulo]', esc(p.titulo));
     const z = zonaDe(p);
     set('[data-lugar]', `${z ? `<a href="${zonaUrl(z)}">${esc(p.zona)}</a>` : esc(p.zona)} · ${esc(p.direccion)}`);
     set('[data-codigo]', `Cód. ${esc(p.codigo)}`);
 
-    // Galería: fotos de ejemplo (dibujo de línea) hasta tener las reales
-    const fotos = 5;
+    // Galería con las fotos de la propiedad (de ejemplo en la maqueta)
+    const fotos = Math.max(1, (p.fotos || []).length);
     set('[data-galeria]', `
-      <div class="gal-main">${planoSvg(p)}<span class="gal-tag">Foto de ejemplo</span>
+      <div class="gal-main"><div data-gal-foto>${fotoDe(p, 0)}</div><span class="gal-tag">Foto de ejemplo</span>
         <span class="gal-count" data-gal-count>1 / ${fotos}</span></div>
-      <div class="gal-thumbs">${Array.from({ length: fotos }, (_, i) =>
-        `<button type="button" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}" data-gal="${i}">${planoSvg(p, 'plan plan-sm')}</button>`).join('')}</div>`);
+      ${fotos > 1 ? `<div class="gal-thumbs">${Array.from({ length: fotos }, (_, i) =>
+        `<button type="button" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}" data-gal="${i}">${fotoDe(p, i, 'plan-sm')}</button>`).join('')}</div>` : ''}`);
     let actual = 0;
     const verFoto = (i) => {
       actual = (i + fotos) % fotos;
       $$('[data-gal]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.gal) === actual)));
       $('[data-gal-count]').textContent = `${actual + 1} / ${fotos}`;
+      $('[data-gal-foto]').innerHTML = fotoDe(p, actual);
     };
     $$('[data-gal]').forEach((b) => b.addEventListener('click', () => verFoto(Number(b.dataset.gal))));
     // En el celular se pasan las fotos deslizando el dedo
@@ -294,7 +304,7 @@ if (ficha) {
     const otras = DATA.filter((x) => x.codigo !== p.codigo && x.op === p.op).slice(0, 3);
     set('[data-otras]', otras.map((x) => `
       <a class="mini" href="${fichaUrl(x)}">
-        <span class="mini-media">${planoSvg(x)}</span>
+        <span class="mini-media">${fotoDe(x)}</span>
         <span class="code">Cód. ${esc(x.codigo)}</span>
         <span class="mini-title">${esc(x.titulo)}</span>
         <span class="mini-meta">${esc(x.zona)} · ${precio(x)}${x.op === 'alquiler' ? ' / mes' : ''}</span>
