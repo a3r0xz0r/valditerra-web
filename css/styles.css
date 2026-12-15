@@ -368,7 +368,7 @@ div.empty[hidden] { display: none; }
 .appraisal-steps strong { color: var(--tinta); font-weight: 600; }
 .segmented { display: flex; flex-wrap: wrap; gap: 0; border: 0; margin: 0; padding: 0; }
 .segmented legend { width: 100%; margin-bottom: 10px; }
-.segmented label { cursor: pointer; }
+.segmented label { position: relative; cursor: pointer; }
 .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .segmented span {
   display: block; padding: 12px 22px; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
