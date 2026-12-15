@@ -390,3 +390,15 @@ $$('[data-form]').forEach((form) => {
     }, 900);
   });
 });
+
+/* En el celular, el WhatsApp flotante se oculta mientras hay un formulario a la vista */
+(() => {
+  const forms = document.querySelectorAll('[data-form]');
+  if (!forms.length || !('IntersectionObserver' in window)) return;
+  const vistos = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)));
+    document.body.classList.toggle('form-en-vista', vistos.size > 0);
+  }, { rootMargin: '-20% 0px -20% 0px' });
+  forms.forEach((f) => io.observe(f));
+})();

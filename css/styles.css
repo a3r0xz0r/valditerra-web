@@ -795,3 +795,12 @@ div.empty[hidden] { display: none; }
   .menu-toggle { padding: 8px 14px; }
 }
 
+
+/* Formularios en el celular: opciones a todo el ancho, botón grande y sin el WhatsApp flotante encima */
+@media (max-width: 640px) {
+  .segmented label { flex: 1; }
+  .segmented span { padding-inline: 8px; text-align: center; }
+  .form [data-submit] { width: 100%; }
+  .wa-float { transition: opacity .3s, visibility .3s, background-color .35s var(--ease-out), transform .45s var(--ease-out); }
+  body.form-en-vista .wa-float { opacity: 0; visibility: hidden; pointer-events: none; }
+}
