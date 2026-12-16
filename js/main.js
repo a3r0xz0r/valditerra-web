@@ -30,32 +30,58 @@ function specs(p) {
   return out;
 }
 
-// Tarjeta de propiedad (portada y páginas de barrio)
-const card = (p, lead) => {
-  const sp = specs(p).slice(0, lead ? 4 : 3)
-    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+// Favoritas: se guardan en este navegador
+const FAV_KEY = 'valditerra-favoritas';
+const favs = new Set((() => { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch { return []; } })());
+const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch { /* sin almacenamiento */ } };
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
+
+// Resumen de una línea: "420 m² · 5 ambientes · 3 dorm. · 2 cocheras"
+function resumen(p) {
+  const out = [];
+  if (p.total) out.push(p.ambientes || p.dormitorios ? `${num(p.total)} m²` : `${num(p.total)} m² de superficie`);
+  if (p.ambientes) out.push(`${p.ambientes} ${p.ambientes === 1 ? 'ambiente' : 'ambientes'}`);
+  if (p.dormitorios) out.push(`${p.dormitorios} dorm.`);
+  if (p.cocheras) out.push(`${p.cocheras} ${p.cocheras === 1 ? 'cochera' : 'cocheras'}`);
+  return out.join('<span class="sep" aria-hidden="true">·</span>');
+}
+
+// Tarjeta de propiedad (portada, listado y páginas de barrio)
+const card = (p) => {
+  const fav = favs.has(p.codigo);
+  const exp = p.expensas ? `+ $ ${num(p.expensas)} de expensas` : (p.op === 'venta' ? 'Sin expensas' : '');
   return `
-    <article class="listing${lead ? ' listing-lead' : ''}">
-      <a class="listing-media" href="${fichaUrl(p)}" aria-label="Ver ${esc(p.titulo)}">
-        ${fotoDe(p)}
+    <article class="pcard">
+      <div class="pcard-media">
+        <a href="${fichaUrl(p)}" tabindex="-1" aria-hidden="true">${fotoDe(p)}</a>
         <span class="tag">${p.op === 'venta' ? 'Venta' : 'Alquiler'}</span>
-        ${p.aptoCredito ? '<span class="tag tag-alt">Apto crédito</span>' : ''}
-      </a>
-      <div class="listing-body">
-        <p class="code">Cód. ${esc(p.codigo)}</p>
+        ${p.aptoCredito ? '<span class="tag tag-credito">Apto crédito</span>' : ''}
+        <button class="fav" type="button" aria-pressed="${fav}" aria-label="Guardar ${esc(p.titulo)} en favoritas" data-fav="${esc(p.codigo)}">${HEART}</button>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-meta">${esc(p.zona)} · Cód. ${esc(p.codigo)}</p>
         <h3><a href="${fichaUrl(p)}">${esc(p.titulo)}</a></h3>
-        <p class="place">${esc(p.zona)}</p>
-        <dl class="specs">${sp}</dl>
-        <p class="price">${precio(p)}${p.op === 'alquiler' ? ' <span>/ mes</span>' : ''}</p>
-        ${p.expensas ? `<p class="expensas">+ $ ${num(p.expensas)} de expensas</p>` : ''}
-        ${p.contrato ? `<p class="contrato">Contrato ${esc(p.contrato.plazo)} · ajuste ${esc(p.contrato.ajuste)}</p>` : ''}
-        <div class="listing-actions">
-          <a class="link-more" href="${fichaUrl(p)}">Ver ficha ${ARROW}</a>
-          <a class="wa-inline" href="${waPropiedad(p)}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>
+        <p class="pcard-specs">${resumen(p)}</p>
+        <p class="pcard-price">${precio(p)}${p.op === 'alquiler' ? ' / mes' : ''}</p>
+        ${exp ? `<p class="pcard-exp">${exp}</p>` : ''}
+        ${p.contrato ? `<p class="pcard-exp">Contrato ${esc(p.contrato.plazo)} · ajuste ${esc(p.contrato.ajuste)}</p>` : ''}
+        <div class="pcard-actions">
+          <a class="btn btn-accent" href="${fichaUrl(p)}">Ver ficha ${ARROW}</a>
+          <a class="btn btn-ghost" href="${waPropiedad(p)}" target="_blank" rel="noopener">Consultar</a>
         </div>
       </div>
     </article>`;
 };
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fav]');
+  if (!b) return;
+  const c = b.dataset.fav;
+  if (favs.has(c)) favs.delete(c); else favs.add(c);
+  saveFavs();
+  $$(`[data-fav="${CSS.escape(c)}"]`).forEach((x) => x.setAttribute('aria-pressed', String(favs.has(c))));
+  document.dispatchEvent(new CustomEvent('favoritas'));
+});
 
 
 const ZONAS = window.ZONAS || [];
@@ -117,7 +143,7 @@ if (grid) {
   const empty = $('[data-empty]');
   const count = $('[data-count]');
   const currency = $('[data-currency]');
-  const state = { op: 'todas', tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '' };
+  const state = { op: 'todas', tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '', fav: false };
 
   const norm = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -128,12 +154,13 @@ if (grid) {
       (!state.dorm || p.dormitorios >= Number(state.dorm)) &&
       (!state.max || state.op === 'todas' || p.precio <= Number(state.max)) &&
       (!state.codigo || norm(p.codigo).includes(norm(state.codigo))) &&
-      (!state.zona || norm(p.zona).includes(norm(state.zona))));
+      (!state.zona || norm(p.zona).includes(norm(state.zona))) &&
+      (!state.fav || favs.has(p.codigo)));
 
     if (state.orden) list.sort((a, b) => (state.orden === 'asc' ? a.precio - b.precio : b.precio - a.precio));
     else list.sort((a, b) => Number(b.destacada) - Number(a.destacada));
 
-    grid.innerHTML = list.map((p, i) => card(p, i === 0 && list.length > 1)).join('');
+    grid.innerHTML = list.map((p) => card(p)).join('');
     empty.hidden = list.length > 0;
     count.textContent = `${list.length} ${list.length === 1 ? 'propiedad' : 'propiedades'}.`;
     const activos = ['tipo', 'dorm', 'max', 'orden', 'codigo', 'zona'].filter((k) => state[k]).length;
@@ -177,9 +204,26 @@ if (grid) {
     if (p) window.location.href = fichaUrl(p);
   });
 
+  // Botón "Favoritas": muestra solo las guardadas
+  const favBtn = $('[data-fav-filter]');
+  const favCount = () => {
+    const n = favs.size;
+    favBtn.querySelector('[data-fav-n]').textContent = n ? `(${n})` : '';
+  };
+  if (favBtn) {
+    favBtn.addEventListener('click', () => {
+      state.fav = !state.fav;
+      favBtn.setAttribute('aria-pressed', String(state.fav));
+      render();
+    });
+    document.addEventListener('favoritas', () => { favCount(); if (state.fav) render(); });
+    favCount();
+  }
+
   $('[data-reset]').addEventListener('click', () => {
     toolbar.reset();
-    Object.assign(state, { tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '' });
+    Object.assign(state, { tipo: '', dorm: '', max: '', orden: '', codigo: '', zona: '', fav: false });
+    if (favBtn) favBtn.setAttribute('aria-pressed', 'false');
     setOp('todas');
     render();
   });
@@ -201,7 +245,7 @@ if (grid) {
 const destacadas = $('[data-destacadas]');
 if (destacadas) {
   const lista = DATA.filter((p) => p.destacada).concat(DATA.filter((p) => !p.destacada)).slice(0, 3);
-  destacadas.innerHTML = lista.map((p) => card(p, false)).join('');
+  destacadas.innerHTML = lista.map((p) => card(p)).join('');
 }
 
 // ---------------------------------------------------------------------------
@@ -322,10 +366,13 @@ if (zonasList) {
   zonasList.innerHTML = ZONAS.map((z) => {
     const n = enZona(z).length;
     return `
-      <li><a class="zona-row" href="${zonaUrl(z)}">
-        <span class="zona-name">${esc(z.nombre)}</span>
-        <span class="zona-sum">${esc(z.resumen)}</span>
-        <span class="zona-count">${n ? `${n} ${n === 1 ? 'propiedad' : 'propiedades'}` : 'Ver barrio'} ${ARROW}</span>
+      <li><a class="barrio" href="${zonaUrl(z)}">
+        <span class="barrio-foto">${z.foto ? `<img src="${esc(z.foto)}" alt="" loading="lazy" decoding="async">` : ''}</span>
+        <span class="barrio-body">
+          <span class="barrio-nombre">${esc(z.nombre)}</span>
+          <span class="barrio-sum">${esc(z.resumen)}</span>
+          <span class="barrio-n">${n ? `${n} ${n === 1 ? 'propiedad' : 'propiedades'}` : 'Ver barrio'} ${ARROW}</span>
+        </span>
       </a></li>`;
   }).join('');
 }
@@ -342,10 +389,12 @@ if (zonaPage) {
     if (meta) meta.content = `Propiedades en venta y alquiler en ${z.nombre}, Rosario. ${z.resumen}`;
     const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
     $$('[data-zona-nombre]').forEach((el) => { el.textContent = z.nombre; });
+    const zf = $('[data-zona-foto]');
+    if (zf && z.foto) { zf.src = z.foto; zf.alt = `Calle de ${z.nombre}`; zf.hidden = false; }
     set('[data-zona-texto]', z.texto.map((t) => `<p>${esc(t)}</p>`).join(''));
     set('[data-zona-puntos]', z.puntos.map((t) => `<li>${esc(t)}</li>`).join(''));
     const props = enZona(z);
-    set('[data-zona-listado]', props.map((p) => card(p, false)).join(''));
+    set('[data-zona-listado]', props.map((p) => card(p)).join(''));
     $('[data-zona-empty]').hidden = props.length > 0;
     set('[data-zona-count]', props.length ? `${props.length} ${props.length === 1 ? 'propiedad publicada' : 'propiedades publicadas'}.` : '');
     $('[data-zona-wa]').href = waLink(`Hola, estoy buscando una propiedad en ${z.nombre}. ¿Me avisan si ingresa algo?`);

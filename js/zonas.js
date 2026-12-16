@@ -6,6 +6,7 @@
 window.ZONAS = [
   {
     slug: 'centro',
+    foto: 'assets/fotos/centro.webp',
     nombre: 'Centro',
     incluye: ['Centro', 'Microcentro'],
     resumen: 'Departamentos y locales con todo a pie: comercios, bancos y oficinas.',
@@ -17,6 +18,7 @@ window.ZONAS = [
   },
   {
     slug: 'pichincha',
+    foto: 'assets/fotos/pichincha.webp',
     nombre: 'Pichincha',
     incluye: ['Pichincha'],
     resumen: 'Casonas recicladas, edificios nuevos y una vida gastronómica intensa.',
@@ -28,6 +30,7 @@ window.ZONAS = [
   },
   {
     slug: 'fisherton',
+    foto: 'assets/fotos/fisherton.webp',
     nombre: 'Fisherton',
     incluye: ['Fisherton'],
     resumen: 'Casas con jardín, calles arboladas y tranquilidad, al oeste de la ciudad.',
@@ -39,6 +42,7 @@ window.ZONAS = [
   },
   {
     slug: 'zona-norte',
+    foto: 'assets/fotos/costanera.webp',
     nombre: 'Zona norte',
     incluye: ['Zona norte'],
     resumen: 'Cerca del río y de los parques, con casas, PH y edificios nuevos.',
