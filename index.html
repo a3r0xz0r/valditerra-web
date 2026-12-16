@@ -153,64 +153,65 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="t-destacadas">Propiedades destacadas</h2>
-        <a class="ver-todas" href="propiedades.html">Ver todas las propiedades <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="ver-todas" href="propiedades.html">Ver todas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="listing-grid listing-3" data-destacadas></div>
-      <p class="demo-note">Propiedades de ejemplo · fotografías ilustrativas</p>
+      <p class="demo-note">Propiedades y fotos de ejemplo para la maqueta: se reemplazan por las reales.</p>
     </div>
   </section>
 
   <!-- TASACION -->
-  <section class="section tasar" id="tasacion" aria-labelledby="t-tasacion">
-    <div class="wrap tasar-inner">
-      <div class="tasar-copy">
-        <h2 id="t-tasacion">Tu propiedad merece <br>una estrategia.</h2>
-        <p>Tasación, presentación, comercialización y acompañamiento profesional durante toda la operación.</p>
-        <ul class="tasar-pasos">
-          <li>Visita y análisis de la propiedad</li>
-          <li>Comparables de mercado e informe de valor</li>
-          <li>Seguimiento desde la publicación hasta la firma</li>
+  <section class="section appraisal" id="tasacion" aria-labelledby="t-tasacion">
+    <div class="wrap appraisal-inner">
+      <div class="appraisal-copy">
+        <h2 id="t-tasacion">¿Cuánto vale tu propiedad?</h2>
+        <p>Tasamos para vender o para alquilar. Contanos dónde está y un asesor te contacta para coordinar la visita.</p>
+        <ul class="appraisal-steps">
+          <li><strong>Visita</strong> a la propiedad, en el día y horario que te quede cómodo.</li>
+          <li><strong>Comparables reales</strong> de la zona, no solo precios publicados.</li>
+          <li><strong>Informe claro</strong> con el valor sugerido y cómo llegamos a él.</li>
         </ul>
       </div>
-      <form class="tasar-card" novalidate data-form aria-labelledby="t-tasar-form">
-        <h3 id="t-tasar-form">Solicitá una tasación</h3>
-        <fieldset class="tabs">
-          <legend>¿Qué querés hacer con tu propiedad?</legend>
-          <div class="tabs-op">
-            <label><input type="radio" name="objetivo" value="venta" checked><span>Vender</span></label>
-            <label><input type="radio" name="objetivo" value="alquiler"><span>Alquilar</span></label>
-          </div>
+      <form class="form" novalidate data-form>
+        <fieldset class="segmented field-wide">
+          <legend class="field-label">¿Para qué la querés tasar?</legend>
+          <label><input type="radio" name="objetivo" value="venta" checked><span>Para vender</span></label>
+          <label><input type="radio" name="objetivo" value="alquiler"><span>Para alquilar</span></label>
         </fieldset>
-        <div class="box-fields">
-          <label class="field box-field">
-            <span class="field-label">Dirección</span>
-            <input name="direccion" type="text" autocomplete="street-address" placeholder="Ej.: Salta 2029" required>
-            <span class="field-error" data-error>Indicá la dirección aproximada.</span>
-          </label>
-          <label class="field box-field">
-            <span class="field-label">Tipo de inmueble</span>
-            <select name="tipo">
-              <option>Departamento</option>
-              <option>Casa</option>
-              <option>Terreno</option>
-              <option>Local comercial</option>
-              <option>Otro</option>
-            </select>
-          </label>
-          <label class="field box-field">
-            <span class="field-label">Nombre</span>
-            <input name="nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellido" required>
-            <span class="field-error" data-error>Ingresá tu nombre.</span>
-          </label>
-          <label class="field box-field">
-            <span class="field-label">Teléfono</span>
-            <input name="telefono" type="tel" autocomplete="tel" placeholder="341..." required pattern="[0-9 +()\-]{8,}">
-            <span class="field-error" data-error>Ingresá un teléfono con código de área.</span>
-          </label>
+        <label class="field field-wide">
+          <span class="field-label">Dirección de la propiedad</span>
+          <input name="direccion" type="text" autocomplete="street-address" placeholder="Calle, número y barrio" required>
+          <span class="field-error" data-error>Indicá la dirección aproximada para preparar la tasación.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Tipo de propiedad</span>
+          <select name="tipo">
+            <option>Casa</option>
+            <option>Departamento</option>
+            <option>Terreno</option>
+            <option>Local comercial</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Nombre y apellido</span>
+          <input name="nombre" type="text" autocomplete="name" required>
+          <span class="field-error" data-error>Ingresá tu nombre para que sepamos cómo llamarte.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Teléfono</span>
+          <input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +()\-]{8,}">
+          <span class="field-error" data-error>Ingresá un teléfono con código de área, por ejemplo 341 555 5555.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Email <small>(opcional)</small></span>
+          <input name="email" type="email" autocomplete="email">
+          <span class="field-error" data-error>Revisá el email: parece incompleto.</span>
+        </label>
+        <div class="form-foot field-wide">
+          <button class="btn btn-accent" type="submit" data-submit>Solicitar tasación</button>
+          <p class="form-status" role="status" aria-live="polite" data-status></p>
         </div>
-        <button class="btn btn-accent tasar-go" type="submit" data-submit>Solicitar tasación <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="form-status" role="status" aria-live="polite" data-status></p>
-        <p class="tasar-nota">Te contactaremos para coordinar una visita.</p>
       </form>
     </div>
   </section>
@@ -241,8 +242,9 @@
   <!-- NOSOTROS -->
   <section class="section equipo" id="nosotros" aria-labelledby="t-nosotros">
     <div class="wrap equipo-inner">
+      <img class="equipo-logo" src="assets/isotipo-verde.png" alt="" width="506" height="659">
       <div class="equipo-copy">
-        <h2 id="t-nosotros">Personas detrás de <br>cada decisión.</h2>
+        <h2 id="t-nosotros">Personas detrás de cada decisión.</h2>
         <p>Una nueva rama inmobiliaria con experiencia, estructura y una forma de trabajar cercana.</p>
         <div class="equipo-persona">
           <p class="equipo-nombre">Natalia Valdivia</p>
@@ -306,13 +308,7 @@
 <footer class="site-footer" id="contacto">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <a class="brand footer-logo" href="#" aria-label="Valditerra, inicio">
-        <img src="assets/isotipo-crema.png" alt="" width="506" height="659">
-        <span class="brand-text">
-          <span class="brand-name">Valditerra</span>
-          <span class="brand-tag">Negocios Inmobiliarios</span>
-        </span>
-      </a>
+      <img class="footer-logo" src="assets/logo-crema.png" alt="Valditerra, Negocios Inmobiliarios" width="900" height="894">
       <div class="endorse">
         <span class="endorse-label">Del grupo</span>
         <img src="assets/ia/ia-isologotipo-crema.svg" alt="Ingeniería Administrativa" width="348" height="149">
