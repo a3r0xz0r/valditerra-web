@@ -877,3 +877,22 @@ div.empty[hidden] { display: none; }
 }
 .guias { background: var(--crema-2); }
 .equipo h2 { font-size: clamp(2rem, 3vw, 2.6rem); max-width: 14ch; }
+
+/* Celulares angostos (iPhone SE y similares): la marca y el botón de menú entran sin cortarse */
+@media (max-width: 380px) {
+  .header-inner { gap: 12px; }
+  .brand { gap: 10px; }
+  .brand img { width: 30px; }
+  .brand-name { font-size: 1.02rem; letter-spacing: .2em; margin-right: -.2em; }
+  .brand-tag { font-size: .375rem; letter-spacing: .16em; gap: .5em; }
+  .brand-tag::before, .brand-tag::after { width: 8px; }
+  .menu-toggle { padding: 7px 11px; font-size: .875rem; }
+}
+
+/* Celular: áreas de toque más cómodas en enlaces de texto, sin cambiar cómo se ven */
+@media (max-width: 640px) {
+  .footer-cols ul { gap: 0; }
+  .footer-cols li a { display: inline-block; padding-block: 8px; }
+  .link-more, .svc-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .search select { padding-block: 10px; }
+}
